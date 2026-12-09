@@ -1,0 +1,31 @@
+;; Profil sandbox-exec du panel d'administration (compte _huisweb).
+;; Tout est interdit par défaut. Autorisé : lire le code, l'environnement Python, les demandes (lecture seule) ;
+;; écrire dans WEB (base SQLite, secrets du panel), FICHES (fiches pour l'agent comptable), RUNWEB (socket)
+;; et ENVOIS (réponses à envoyer, que l'ingestion envoie : le panel n'a ni réseau ni mot de passe du mail).
+;; Réseau : AUCUNE connexion IP. Seulement écouter sur le socket Unix du tunnel Cloudflare (RUNWEB).
+;; Agent comptable : écrire les dossiers figés dans COMPTA_INBOX, lire les devis suggérés dans COMPTA_OUTBOX.
+;; Dossiers clients : lire et écrire CLIENTS (un dossier par client : copies, devis PDF, mails archivés).
+;; Paramètres (-D) : APP, VENV, DATA, WEB, FICHES, RUNWEB, ENVOIS, COMPTA_INBOX, COMPTA_OUTBOX, CLIENTS.
+(version 1)
+(deny default)
+(import "bsd.sb")
+
+(allow process-fork)
+(allow process-exec (subpath "/opt/homebrew/Cellar/python@3.15") (subpath (param "VENV")))
+(allow file-read-metadata)
+(allow file-read*
+  (subpath "/System") (subpath "/usr/lib") (subpath "/usr/share") (subpath "/private/var/db/dyld")
+  (subpath "/opt/homebrew/Cellar") (subpath "/opt/homebrew/opt") (subpath "/opt/homebrew/lib")
+  (subpath "/opt/homebrew/bin") (subpath "/opt/homebrew/Frameworks")
+  (literal "/dev/null") (literal "/dev/urandom") (literal "/dev/random")
+  (subpath (param "APP")) (subpath (param "VENV")) (subpath (param "DATA"))
+  (subpath (param "WEB")) (subpath (param "FICHES")) (subpath (param "RUNWEB")) (subpath (param "ENVOIS"))
+  (subpath (param "COMPTA_INBOX")) (subpath (param "COMPTA_OUTBOX")) (subpath (param "CLIENTS")))
+(allow file-write* (subpath (param "COMPTA_INBOX")) (subpath (param "CLIENTS")))
+(allow file-write* (subpath (param "WEB")) (subpath (param "FICHES")) (subpath (param "RUNWEB")) (subpath (param "ENVOIS")) (literal "/dev/null"))
+(allow mach-lookup (global-name "com.apple.system.opendirectoryd.libinfo") (global-name "com.apple.logd")
+  (global-name "com.apple.diagnosticd"))
+(allow sysctl-read)
+
+(allow network-bind (local unix-socket (subpath (param "RUNWEB"))))
+(allow network-inbound (local unix-socket (subpath (param "RUNWEB"))))

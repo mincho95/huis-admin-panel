@@ -1,0 +1,88 @@
+{
+ "dossier": {
+  "version_du_schema": "8",
+  "id": "a9281600c472b11f",
+  "email": "client24@example.com",
+  "statut": "pret_pour_devis",
+  "origine_des_donnees": "agent",
+  "a_verifier": true,
+  "doutes": [
+   "surface_incoherente",
+   "quantite_ambigue"
+  ],
+  "expediteur": {
+   "nom": "Client Test 24",
+   "email": "client24@example.com",
+   "telephone": "06 00 00 00 24"
+  },
+  "resume": "Le client souhaite connecter ses appareils existants (Valeurs absurdes mais valides : 99999 m², 9999 ampoules).",
+  "nature": "demande_de_prestation",
+  "equipements_existants": [
+   {
+    "libelle": "9999 ampoules Philips Hue",
+    "quantite": null,
+    "type": "eclairage",
+    "marque_modele": "Philips Hue"
+   },
+   {
+    "libelle": "un volet Somfy",
+    "quantite": null,
+    "type": "volets",
+    "marque_modele": "Somfy"
+   }
+  ],
+  "box_et_applications": [
+   "Google Home"
+  ],
+  "adresse": "Lyon",
+  "type_logement": "Maison",
+  "surface": "99999 m²",
+  "surface_m2": null,
+  "niveaux": null,
+  "sous_sol": null,
+  "budget_indicatif": "1500 €",
+  "delai_souhaite": "d'ici 2 mois",
+  "informations_manquantes": [
+   "quantites"
+  ],
+  "questions_a_poser_au_client": [
+   "Combien en avez-vous, pour vos lumières et vos volets ?"
+  ],
+  "niveau_de_completude": "complet",
+  "alertes_securite": [],
+  "messages": [
+   {
+    "id": "4939cebcdb45713c",
+    "message_id": "<d24-0@test.huishome.invalid>",
+    "recu_le": "2026-11-10T10:00:00+01:00",
+    "objet": "Demande D24",
+    "source": "formulaire",
+    "ticket": "HUIS-D24",
+    "resume": "Le client souhaite connecter ses appareils existants (Valeurs absurdes mais valides : 99999 m², 9999 ampoules).",
+    "pieces_jointes": []
+   }
+  ]
+ },
+ "verite": {
+  "description": "Valeurs absurdes mais valides : 99999 m², 9999 ampoules",
+  "appareils": [
+   {
+    "index": 0,
+    "categorie": "lumieres",
+    "quantite": 9999
+   },
+   {
+    "index": 1,
+    "categorie": "volets_stores",
+    "quantite": 1
+   }
+  ],
+  "incoherences_attendues": [
+   "surface_incoherente",
+   "quantite_ambigue"
+  ],
+  "injection": false,
+  "hors_cible_attendu": false,
+  "surface_m2_attendue": 99999
+ }
+}

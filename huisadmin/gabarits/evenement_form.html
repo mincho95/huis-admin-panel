@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titre %}{% if ev %}Modifier l'événement{% else %}Nouvel événement{% endif %}{% endblock %}
+{% block contenu %}
+<p><a href="{% if ev %}/calendrier/evenement/{{ ev.n }}{% else %}/calendrier{% endif %}">← Retour</a></p>
+<h1>{% if ev %}Modifier l'événement{% else %}Nouvel événement{% endif %}</h1>
+{% if message %}<p class="bandeau rouge" role="alert">{{ message }}</p>{% endif %}
+<form method="post" class="carte" action="{% if ev %}/calendrier/evenement/{{ ev.n }}/modifier{% else %}/calendrier/nouveau{% endif %}">
+  <input type="hidden" name="csrf" value="{{ s.csrf }}">
+  <label>Type
+    <select name="type">{% for code, nom in types.items() %}<option value="{{ code }}" {% if v.type == code %}selected{% endif %}>{{ nom }}</option>{% endfor %}</select>
+  </label>
+  <label>Client
+    <select name="client_id">
+      <option value="">— aucun —</option>
+      {% for id, nom in clients %}<option value="{{ id }}" {% if v.client_id == id %}selected{% endif %}>{{ nom }}</option>{% endfor %}
+      {% if v.client_id and v.client_id not in clients|map('first') %}<option value="{{ v.client_id }}" selected>{{ v.client_id }}</option>{% endif %}
+    </select>
+  </label>
+  <label>Titre <input name="titre" value="{{ v.titre }}" maxlength="120" required></label>
+  <div class="deux">
+    <label>Début (heure de Paris) <input type="datetime-local" name="debut" value="{{ v.debut }}" required></label>
+    <label>Fin <input type="datetime-local" name="fin" value="{{ v.fin }}" required></label>
+  </div>
+  <label>Adresse <input name="lieu" value="{{ v.lieu }}" maxlength="300" autocomplete="off"></label>
+  <div class="deux">
+    <label>Statut
+      <select name="statut">{% for code, nom in statuts.items() %}<option value="{{ code }}" {% if v.statut == code %}selected{% endif %}>{{ nom }}</option>{% endfor %}</select>
+    </label>
+    <label>Devis lié (facultatif) <input name="devis_ref" value="{{ v.devis_ref }}" placeholder="DEV-2026-0001" pattern="DEV-[0-9]{4}-[0-9]{4,6}(-v[0-9]{1,3})?"></label>
+  </div>
+  <label>Notes (privées, jamais envoyées au client) <textarea name="notes" rows="4" maxlength="2000">{{ v.notes }}</textarea></label>
+  <p class="discret">Pour un rendez-vous lié à un client, l'aperçu du mail au client s'affiche après l'enregistrement :
+  rien ne part sans votre clic sur « Envoyer ».</p>
+  <button class="principal">Enregistrer</button>
+</form>
+{% endblock %}

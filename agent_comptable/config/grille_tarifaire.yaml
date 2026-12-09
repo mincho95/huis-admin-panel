@@ -1,0 +1,94 @@
+# Grille tarifaire de l'agent comptable Huis.
+# Valeurs « valide_par_paul » : réponses de Paul du 16/11/2026 (questions 1 à 9, puis 5 bis : grille gardée telle quelle).
+# Seul le régime de TVA reste « hypothese_non_validee » : question juridique, non validée (réponse 14).
+# Format : YAML écrit en style JSON (accolades, guillemets) pour être lu par la bibliothèque standard
+# Python (json) sans dépendance ; seules les lignes de commentaire complètes (# en début de ligne) sont admises.
+# Toute modification change le calcul : changer aussi "version" (elle est inscrite dans chaque devis et
+# dans le journal d'audit). Justification de chaque valeur : docs/ETUDE_PRIX.md.
+# Montants en euros. Franchise en base de TVA : prix HT = prix TTC.
+{
+ "version": "2026-11-16.3",
+ "statut": "partiellement_validee",
+ "taux_horaire_reference": {"valeur": 70, "statut": "valide_par_paul", "valide_le": "2026-11-16",
+   "note": "55 €/h nets visés / (1 - 21,2 % de cotisations BIC services) ≈ 70 €/h facturés ; marché électricien : 75 € HT (Izi by EDF)"},
+
+ "tva": {"regime": "franchise_en_base", "taux_pourcent": 0, "statut": "hypothese_non_validee",
+   "mention": "TVA non applicable - article 293 B du CGI"},
+
+ "materiel": {
+  "mac_mini": {"cout": 2659, "statut": "valide_par_paul", "valide_le": "2026-11-16",
+    "libelle": "Mac mini M5 Pro (CPU 15 cœurs, GPU 16 cœurs, 48 Go, SSD 512 Go)",
+    "source": "apple.com/fr configurateur, 1 999 € + 660 € (48 Go), consulté le 16/11/2026"},
+  "accessoires": {"cout": 130, "statut": "valide_par_paul", "valide_le": "2026-11-16",
+    "libelle": "Onduleur 500 VA et câblage réseau",
+    "source": "APC Back-UPS 500VA 99,95 € TTC (LDLC Pro) + câbles ≈ 30 €"},
+  "majoration": {"valeur": 0.14, "statut": "valide_par_paul", "valide_le": "2026-11-16",
+    "note": "couvre 12,3 % de cotisations sur la vente + avance de trésorerie et garantie ; 0 = revente au coût (perte ≈ 330 €)"}
+ },
+
+ "socle_services": {
+  "preparation_serveur": {"valeur": 280, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Préparation du serveur : installation de l'application Huis, de l'agent local et des sauvegardes", "heures": 4},
+  "installation_sur_place": {"valeur": 210, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Installation sur place du serveur et raccordement au réseau", "heures": 3},
+  "formation": {"valeur": 140, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Formation à l'utilisation de l'application", "heures": 2},
+  "gestion_et_suivi": {"valeur": 280, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Gestion du projet et assistance pendant le premier mois", "heures": 4},
+  "maquette_3d_base": {"valeur": 350, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Scan LiDAR et maquette 3D, jusqu'à 50 m² inclus", "heures": 5,
+    "note": "référence interne : maison de 200 m² modélisée en ~14 h, soit 0,07 h/m², + 0,01 h/m² de scan + 1 h de mise en place"}
+ },
+
+ "surface": {
+  "incluse_m2": {"valeur": 50, "statut": "valide_par_paul", "valide_le": "2026-11-16"},
+  "prix_m2_au_dela": {"valeur": 5.6, "statut": "valide_par_paul", "valide_le": "2026-11-16", "note": "0,08 h/m² × 70 €/h ; marché scan bâtiment 0,80 à 4 €/m² (scan seul, sans maquette)"},
+  "defaut_si_inconnue_m2": {"valeur": 120, "statut": "valide_par_paul", "valide_le": "2026-11-16"},
+  "maximum_credible_m2": {"valeur": 1500, "statut": "valide_par_paul", "valide_le": "2026-11-16"}
+ },
+
+ "integration_par_ecosysteme": {"valeur": 70, "statut": "valide_par_paul", "valide_le": "2026-11-16",
+   "libelle": "Intégration d'un écosystème (marque ou passerelle) dans l'agent local", "heures": 1},
+
+ "categories": {
+  "lumieres":        {"prix_unitaire": 7,    "quantite_par_defaut": 6, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Lumières"},
+  "volets_stores":   {"prix_unitaire": 10.5, "quantite_par_defaut": 4, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Volets et stores"},
+  "clim_chauffage":  {"prix_unitaire": 21,   "quantite_par_defaut": 2, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Climatisation et chauffage"},
+  "serrures_portes": {"prix_unitaire": 35,   "quantite_par_defaut": 1, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Serrures, portes et portail (commande locale uniquement)"},
+  "audio_video":     {"prix_unitaire": 28,   "quantite_par_defaut": 2, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Audio, vidéo et home cinéma"},
+  "capteurs":        {"prix_unitaire": 10.5, "quantite_par_defaut": 3, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Capteurs et alarme"},
+  "prises":          {"prix_unitaire": 7,    "quantite_par_defaut": 3, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Prises connectées"},
+  "cameras":         {"prix_unitaire": 28,   "quantite_par_defaut": 2, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Caméras (flux local, données personnelles)"},
+  "electromenager":  {"prix_unitaire": 17.5, "quantite_par_defaut": 1, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Électroménager connecté"},
+  "autre":           {"prix_unitaire": 35,   "quantite_par_defaut": 1, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Autre appareil (revue manuelle)"}
+ },
+# Paliers de volume par catégorie : du 1er au 10e appareil 100 %, du 11e au 30e 75 %, au-delà 50 %.
+# Chaque appareil ajouté coûte toujours > 0 : le prix ne baisse jamais quand on ajoute des appareils.
+ "paliers_volume": {"statut": "valide_par_paul", "valide_le": "2026-11-16", "paliers": [
+   {"jusqua": 10, "coefficient": 1.0}, {"jusqua": 30, "coefficient": 0.75}, {"jusqua": null, "coefficient": 0.5}]},
+ "quantite_maximum_credible": {"valeur": 300, "statut": "valide_par_paul", "valide_le": "2026-11-16"},
+
+ "options": {
+  "commande_vocale":      {"valeur": 210, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Commande vocale (assistant existant)", "heures": 3},
+  "home_cinema":          {"valeur": 280, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Scénarios home cinéma", "heures": 4},
+  "acces_exterieur":      {"valeur": 210, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Accès sécurisé depuis l'extérieur", "heures": 3},
+  "niveau_supplementaire":{"valeur": 140, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Niveau supplémentaire (scan et maquette)", "heures": 2},
+  "sous_sol":             {"valeur": 105, "statut": "valide_par_paul", "valide_le": "2026-11-16", "libelle": "Sous-sol (scan et maquette)", "heures": 1.5}
+ },
+
+ "deplacement": {"par_visite": 120, "visites": 2, "statut": "valide_par_paul", "valide_le": "2026-11-16",
+   "libelle": "Déplacements (scan puis installation), zone de 50 km",
+   "note": "1,5 h aller-retour × 70 €/h + 15 € de frais ; distance réelle inconnue (seule la ville est connue)"},
+
+ "cotisations": {"regime": "micro-entreprise BIC", "vente": 0.123, "services": 0.212, "statut": "valide_par_paul", "valide_le": "2026-11-16",
+   "note": "taux 2026 lus sur service-public.fr (F36232) ; sert seulement à l'estimation de marge, jamais au prix ; BNC : 0,256"},
+ "marge_services": {"valeur": 0.15, "statut": "valide_par_paul", "valide_le": "2026-11-16", "note": "appliquée aux services, pas au matériel"},
+ "plancher": {"valeur": 4990, "statut": "valide_par_paul", "valide_le": "2026-11-16", "note": "plus petit projet rentable, voir ETUDE_PRIX.md"},
+ "arrondi": {"pas": 10, "statut": "valide_par_paul", "valide_le": "2026-11-16"},
+ "hors_cible": {"surface_max_m2": 60, "appareils_max": 10, "statut": "valide_par_paul", "valide_le": "2026-11-16",
+   "action": "marquer hors cible et chiffrer au plancher, jamais en dessous"},
+
+ "informations_manquantes": {"politique": "echec", "statut": "valide_par_paul", "valide_le": "2026-11-16",
+   "note": "choix de Paul (prudence) : surface, quantité d'un appareil ou liste d'appareils absente = devis en échec avec la liste des questions ; 'defaut' = chiffrer avec les valeurs par défaut signalées. Niveaux et déplacements restent des forfaits signalés (aucun dossier ne les contient)"},
+
+ "acompte": {"taux": 0.40, "minimum": "materiel", "statut": "valide_par_paul", "valide_le": "2026-11-16",
+   "note": "au moins le prix du matériel avancé par Paul ; acompte (et non arrhes) à écrire en toutes lettres"},
+ "abonnement_mensuel": {"valeur": 29, "statut": "valide_par_paul", "valide_le": "2026-11-16",
+   "libelle": "Abonnement mensuel facultatif : mises à jour, sauvegardes et assistance à distance (sans engagement)",
+   "note": "ligne séparée, jamais incluse dans le total de la prestation ; repère : Home Assistant infogéré dès 32,30 € HT/mois (DINAO)"}
+}

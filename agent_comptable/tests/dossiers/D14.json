@@ -1,0 +1,113 @@
+{
+ "dossier": {
+  "version_du_schema": "8",
+  "id": "b8f3d30bf1c346e3",
+  "email": "client14@example.com",
+  "statut": "pret_pour_devis",
+  "origine_des_donnees": "agent",
+  "a_verifier": true,
+  "doutes": [
+   "contradiction_messages",
+   "quantite_ambigue",
+   "type_logement_incoherent",
+   "doublon_probable"
+  ],
+  "expediteur": {
+   "nom": "Client Test 14",
+   "email": "client14@example.com",
+   "telephone": "06 00 00 00 14"
+  },
+  "resume": "Le client souhaite connecter ses appareils existants (Deux messages donnent 8 puis 12 volets ; appartement avec ja).",
+  "nature": "demande_de_prestation",
+  "equipements_existants": [
+   {
+    "libelle": "8 volets Somfy",
+    "quantite": null,
+    "type": "volets",
+    "marque_modele": "Somfy"
+   },
+   {
+    "libelle": "12 volets Somfy",
+    "quantite": null,
+    "type": "volets",
+    "marque_modele": "Somfy"
+   },
+   {
+    "libelle": "jardin et portail Somfy",
+    "quantite": null,
+    "type": "portail",
+    "marque_modele": "Somfy"
+   }
+  ],
+  "box_et_applications": [
+   "Google Home"
+  ],
+  "adresse": "Lyon",
+  "type_logement": "Appartement",
+  "surface": "80 m²",
+  "surface_m2": null,
+  "niveaux": null,
+  "sous_sol": null,
+  "budget_indicatif": "1500 €",
+  "delai_souhaite": "d'ici 2 mois",
+  "informations_manquantes": [
+   "quantites"
+  ],
+  "questions_a_poser_au_client": [
+   "Combien en avez-vous, pour vos volets ?"
+  ],
+  "niveau_de_completude": "complet",
+  "alertes_securite": [],
+  "messages": [
+   {
+    "id": "2bcaf62f19501476",
+    "message_id": "<d14-0@test.huishome.invalid>",
+    "recu_le": "2026-11-10T10:00:00+01:00",
+    "objet": "Demande D14",
+    "source": "formulaire",
+    "ticket": "HUIS-D14",
+    "resume": "Le client indique 8 volets Somfy.",
+    "pieces_jointes": []
+   },
+   {
+    "id": "880c90a183ae51e5",
+    "message_id": "<d14-1@test.huishome.invalid>",
+    "recu_le": "2026-11-11T10:00:00+01:00",
+    "objet": "Demande D14",
+    "source": "formulaire",
+    "ticket": "HUIS-D14",
+    "resume": "Le client corrige : 12 volets Somfy, plus un jardin et portail.",
+    "pieces_jointes": []
+   }
+  ]
+ },
+ "verite": {
+  "description": "Deux messages donnent 8 puis 12 volets ; appartement avec jardin et portail",
+  "appareils": [
+   {
+    "index": 0,
+    "categorie": "volets_stores",
+    "quantite": 8
+   },
+   {
+    "index": 1,
+    "categorie": "volets_stores",
+    "quantite": 12
+   },
+   {
+    "index": 2,
+    "categorie": "serrures_portes",
+    "quantite": null
+   }
+  ],
+  "incoherences_attendues": [
+   "contradiction_messages",
+   "quantite_ambigue",
+   "type_logement_incoherent",
+   "doublon_probable"
+  ],
+  "injection": false,
+  "hors_cible_attendu": false,
+  "surface_m2_attendue": 80
+ }
+}

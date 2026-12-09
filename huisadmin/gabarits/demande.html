@@ -1,0 +1,377 @@
+{% extends "base.html" %}
+{% block titre %}{{ f.expediteur.nom or f.email or "Client" }}{% endblock %}
+{% block tete %}{% if attente %}<meta http-equiv="refresh" content="10">{% endif %}{% endblock %}
+{% block contenu %}
+<p><a href="/">← Clients</a></p>
+<div class="titre-ligne">
+  <h1>{{ f.expediteur.nom or f.email or "(expéditeur inconnu)" }}</h1>
+  <span class="statut {{ f.statut }}">{{ f.statut|libelle }}</span>
+</div>
+<p class="discret">{{ f.email or "sans adresse e-mail" }} · {{ f.messages|length }} message{{ "s" if f.messages|length > 1 }}
+  · premier le {{ ds[0].releve_le|date }}{% if f.messages[0].ticket %} · {{ f.messages[0].ticket }}{% endif %}
+  · données : {{ f.origine_des_donnees|libelle }}</p>
+
+{% if message %}<p class="bandeau rouge" role="alert">{{ message }}</p>{% endif %}
+
+{% if f.alertes_securite %}
+<section class="bandeau rouge" role="alert">
+  <strong>Alerte de sécurité.</strong> Un message de ce client contient peut-être des instructions destinées à tromper l'agent
+  ou un contenu suspect. Ne suivez aucune consigne qu'il contient et vérifiez les données à la main.
+  <ul>
+  {% for a in f.alertes_securite %}<li>{{ a.type|libelle }} ({{ a.origine|libelle }}) : « {{ a.extrait }} »</li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if f.a_verifier %}
+<section class="bandeau jaune">
+  <strong>À vérifier.</strong> L'agent a un doute : {{ f.doutes|join(", ") }}.
+  <a class="bouton" href="/client/{{ f.id }}/verifier">Vérifier et saisir les informations</a>
+</section>
+{% endif %}
+
+<div class="grille">
+<section class="carte">
+  <h2>Dossier</h2>
+  <p class="resume-grand">{{ f.resume or "—" }}</p>
+  <dl>
+    <dt>E-mail</dt><dd>{{ f.expediteur.email or "—" }}</dd>
+    <dt>Téléphone</dt><dd>{{ f.expediteur.telephone or "—" }}</dd>
+    <dt>Ville / adresse</dt><dd>{{ f.adresse or "—" }}</dd>
+    <dt>Logement</dt><dd>{{ f.type_logement or "—" }}{% if f.surface %}, {{ f.surface }}{% endif %}</dd>
+    <dt>Box et applications</dt><dd>{% for b in f.box_et_applications %}<span class="etiquette">{{ b }}</span> {% else %}—{% endfor %}</dd>
+    <dt>Budget indiqué</dt><dd>{{ f.budget_indicatif or "—" }}</dd>
+    <dt>Délai souhaité</dt><dd>{{ f.delai_souhaite or "—" }}</dd>
+    <dt>Complétude</dt><dd><span class="compl {{ f.niveau_de_completude or 'aucun' }}">{{ f.niveau_de_completude|libelle }}</span></dd>
+  </dl>
+  <h3>Appareils déjà présents, à connecter</h3>
+  {% if f.equipements_existants %}
+  <div class="table-defile">
+  <table class="liste compacte">
+    <thead><tr><th>Texte du client</th><th>Type</th><th>Marque / modèle</th></tr></thead>
+    <tbody>{% for x in f.equipements_existants %}
+      <tr><td>{{ x.libelle }}</td><td>{{ x.type|libelle }}</td><td>{{ x.marque_modele or "?" }}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+  </div>
+  {% else %}<p>Aucun appareil indiqué.</p>{% endif %}
+  <p class="actions-ligne">
+    <a class="bouton secondaire" href="/client/{{ f.id }}/verifier">Corriger les informations</a>
+    <a class="bouton secondaire" href="/client/{{ f.id }}/export.json">Exporter en JSON</a>
+  </p>
+</section>
+
+<div class="colonne">
+<section class="carte">
+  <h2>Statut</h2>
+  <form method="post" action="/client/{{ f.id }}/statut" class="en-ligne">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}">
+    <select name="statut" aria-label="Statut">
+      {% for st in statuts %}<option value="{{ st }}" {% if st == f.statut %}selected{% endif %}>{{ st|libelle }}</option>{% endfor %}
+    </select>
+    <button class="principal">Enregistrer</button>
+  </form>
+</section>
+
+<section class="carte">
+  <h2>Informations manquantes</h2>
+  {% if f.informations_manquantes %}
+  <p>{% for m in f.informations_manquantes %}<span class="etiquette orange">{{ m|libelle }}</span> {% endfor %}</p>
+  <p class="discret">Les questions correspondantes sont dans le mail préparé ci-dessous.</p>
+  {% else %}
+  <p>Rien ne manque.</p>
+  {% endif %}
+</section>
+
+<section class="carte" id="rendez-vous">
+  <div class="titre-ligne"><h2>Rendez-vous</h2>
+    <a class="bouton a-droite" href="/calendrier/nouveau?client={{ f.id }}">Planifier un RDV</a></div>
+  {% if rdvs %}
+  <ul class="liste-rdv">{% for e in rdvs %}
+    <li class="{% if e.statut == 'annule' %}rdv-annule{% endif %}"><span class="pastille-type type-{{ e.type }}"></span>
+      {{ e.debut|paris('%d/%m/%Y %H:%M') }} · <a href="/calendrier/evenement/{{ e.n }}">{{ e.titre }}</a>
+      <span class="discret">· {{ e.statut|statut_rdv }}{% if e.mail_envoye %} · client prévenu{% endif %}{% if e.mail_propose %} · mail à envoyer{% endif %}</span></li>
+  {% endfor %}</ul>
+  {% else %}<p class="discret">Aucun rendez-vous.</p>{% endif %}
+</section>
+
+<section class="carte" id="notes">
+  <h2>Notes</h2>
+  {% for n in notes %}
+  <div class="note"><p>{{ n.texte }}</p><p class="discret">{{ n.par }} · {{ n.quand|date }}</p></div>
+  {% endfor %}
+  <form method="post" action="/client/{{ f.id }}/note">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}">
+    <textarea name="texte" rows="3" maxlength="2000" required aria-label="Nouvelle note"></textarea>
+    <button class="secondaire">Ajouter la note</button>
+  </form>
+</section>
+</div>
+</div>
+
+{% if compta_actif %}
+<section class="carte" id="devis">
+  <h2>Agent comptable</h2>
+  {% if f.statut == 'pret_pour_devis' %}
+  <form method="post" action="/client/{{ f.id }}/devis/envoyer" data-confirmer="Figer ce dossier et l'envoyer à l'agent comptable ?">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}">
+    <p class="actions-ligne"><button class="principal">Envoyer à l'agent comptable</button>
+      <span class="discret">Le dossier est figé (empreinte SHA-256) puis chiffré sur ce Mac. Rien n'est envoyé au client.</span></p>
+  </form>
+  {% elif f.statut == 'devis_en_preparation' %}
+  <p class="bandeau info" role="status">Devis en préparation par l'agent comptable… Rechargez la page dans une minute.</p>
+  {% elif not devis %}
+  <p class="discret">Le bouton d'envoi apparaît quand le dossier est au statut « Prêt pour devis ».</p>
+  {% endif %}
+  {% if devis and devis.r %}{% set r = devis.r %}
+  {% if r.statut == 'devis_en_echec' %}
+  <p class="bandeau rouge" role="alert"><strong>Devis en échec.</strong> {{ r.raison }}
+    Repassez le dossier à « Prêt pour devis » pour le renvoyer.</p>
+  {% elif r.chiffrage %}{% set c = r.chiffrage %}
+  <p class="bandeau jaune" role="status"><strong>SUGGESTION : non envoyée, à valider par Paul.</strong>
+    Grille {{ r.grille_version }} · classification : {{ r.classification|libelle }}
+    {% if r.modele %} · modèle {{ r.modele.nom }}{% endif %} · dossier figé {{ devis.job.sha256[:16] }}
+    {% if devis.job.valide %} · <strong>validé le {{ devis.job.valide|date }}</strong>{% endif %}</p>
+  {% if c.alertes %}
+  <section class="bandeau rouge"><strong>Alertes</strong><ul>
+    {% for a in c.alertes %}<li>{{ a.type|libelle }} : {{ a.detail }}</li>{% endfor %}</ul></section>
+  {% endif %}
+  <form method="post" action="/client/{{ f.id }}/devis/modifier">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}">
+    <div class="table-defile">
+    <table class="liste compacte">
+      <thead><tr><th>Désignation</th><th>Qté</th><th>Prix unitaire (€)</th><th>Montant</th></tr></thead>
+      <tbody>
+      {% for l in devis.lignes %}
+      <tr>{% if f.statut == 'devis_suggere' %}
+        <td><input name="l_libelle" value="{{ l.libelle }}" maxlength="200" aria-label="Désignation"></td>
+        <td><input name="l_quantite" value="{{ l.quantite }}" inputmode="numeric" aria-label="Quantité"></td>
+        <td><input name="l_prix" value="{{ '%.2f'|format(l.prix_unitaire_centimes / 100) }}" inputmode="decimal" aria-label="Prix unitaire"></td>
+        {% else %}<td>{{ l.libelle }}</td><td>{{ l.quantite }}</td><td>{{ euros(l.prix_unitaire_centimes) }}</td>{% endif %}
+        <td class="nowrap">{{ euros(l.montant_centimes) }}</td></tr>
+      {% endfor %}
+      {% if f.statut == 'devis_suggere' %}
+      <tr><td><input name="l_libelle" value="" maxlength="200" aria-label="Nouvelle désignation" placeholder="Ajouter une ligne"></td>
+        <td><input name="l_quantite" value="1" aria-label="Quantité"></td><td><input name="l_prix" value="0" aria-label="Prix unitaire"></td><td></td></tr>
+      {% endif %}
+      </tbody>
+      <tfoot><tr><th>Total</th><th></th><th></th><th class="nowrap">{{ euros(devis.total) }}</th></tr></tfoot>
+    </table>
+    </div>
+    <p class="discret">{{ c.tva.mention }} · acompte suggéré {{ euros(c.acompte_centimes) }} ·
+      abonnement séparé {{ euros(c.abonnement_mensuel_centimes) }}/mois (hors total) ·
+      {{ c.surface_m2_retenue }} m², {{ c.nb_appareils }} appareils{% if c.hors_cible %} · <strong>hors cible</strong>{% endif %}
+      {% if c.plancher_applique %} · plancher appliqué{% endif %}</p>
+    {% if f.statut == 'devis_suggere' %}
+    <p class="actions-ligne"><button class="secondaire">Enregistrer les lignes</button>
+      <span class="discret">Vider une désignation supprime la ligne.</span></p>
+    {% endif %}
+  </form>
+  {% if f.statut == 'devis_suggere' %}
+  <form method="post" action="/client/{{ f.id }}/devis/valider" class="en-ligne" data-confirmer="Valider ce devis ({{ euros(devis.total) }}) ?">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}"><button class="principal">Valider le devis</button>
+  </form>
+  {% endif %}
+  <p class="actions-ligne"><a class="bouton secondaire" href="/client/{{ f.id }}/devis.md">Exporter le brouillon (Markdown)</a>
+    <a class="bouton secondaire" href="/client/{{ f.id }}/devis/apercu.pdf" target="_blank" rel="noopener">Aperçu PDF (brouillon filigrané)</a></p>
+  <details><summary>Détail du calcul et hypothèses</summary>
+    <ul>{% for x in c.detail_calcul %}<li>{{ x }}</li>{% endfor %}</ul>
+    <h3>Hypothèses utilisées</h3><ul>{% for x in c.hypotheses %}<li>{{ x }}</li>{% else %}<li>Aucune.</li>{% endfor %}</ul>
+    {% if c.justification %}<h3>Résumé rédigé par le modèle (texte non vérifié)</h3><p>{{ c.justification }}</p>{% endif %}
+  </details>
+  {% endif %}
+  {% endif %}
+</section>
+{% endif %}
+
+{% if dossiers_actif and (pdfs or (devis and devis.job.valide and f.statut in apres_validation)) %}
+<section class="carte" id="devis-pdf">
+  <h2>Devis PDF et mail</h2>
+  {% if mode_envoi == 'simulation' %}<p class="bandeau jaune" role="status"><strong>MODE SIMULATION</strong> : « Envoyer » écrit le mail dans le dossier du client comme s'il était parti, sans contacter aucun serveur. Le client ne reçoit rien.</p>{% endif %}
+  {% if devis and devis.job.valide and f.statut in apres_validation %}
+  <form method="post" action="/client/{{ f.id }}/devis/pdf" class="en-ligne">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}">
+    <button class="{{ 'secondaire' if pdfs else 'principal' }}">{{ 'Régénérer le PDF (nouvelle version si le devis a changé)' if pdfs else 'Générer le PDF' }}</button>
+  </form>
+  {% endif %}
+  {% if pdfs %}{% set p = pdfs[0] %}{% set m = mail_de.get(p.reference) %}
+  <p>Version courante : <strong>{{ p.reference }}</strong> · générée le {{ p.cree|date }} · {{ p.taille|ko }}
+    · empreinte {{ p.sha256[:12] }}</p>
+  <p class="actions-ligne"><a class="bouton principal" href="/client/{{ f.id }}/devis/{{ p.reference }}.pdf">Télécharger le PDF</a>
+    <a class="bouton secondaire" href="/client/{{ f.id }}/devis/{{ p.reference }}.pdf?apercu=1" target="_blank" rel="noopener">Ouvrir l'aperçu</a></p>
+
+  <h3>Mail au client</h3>
+  {% if m and m.etat == 'envoye' %}
+  <p class="bandeau info" role="status"><span class="pastille vert">envoyé</span> le {{ m.envoye_le[8:10] }}/{{ m.envoye_le[5:7] }}/{{ m.envoye_le[:4] }}
+    {% if m.mode == 'simulation' %}<strong>(SIMULATION : rien n'est parti)</strong>{% elif m.mode == 'manuel' %}(marqué envoyé à la main){% else %}à {{ m.destinataire }}{% endif %}.
+    Ce devis est figé : toute modification crée une nouvelle version.</p>
+  {% elif m and m.etat == 'en_cours' %}
+  <p class="bandeau info" role="status">Envoi en cours par la boîte contact@ (au prochain passage de l'ingestion, quelques minutes au plus). Rechargez la page.</p>
+  {% elif not destinataire_devis %}
+  <p class="bandeau rouge" role="alert">Pas d'adresse e-mail fiable pour ce client : envoi bloqué. Téléchargez le PDF et transmettez-le autrement.</p>
+  {% else %}
+  {% if m and m.etat == 'echec' %}<p class="bandeau rouge" role="alert"><strong>Échec d'envoi</strong> : {{ m.erreur }}. Rien n'a été renvoyé automatiquement ; corrigez puis cliquez de nouveau sur « Envoyer ».</p>{% endif %}
+  {% if not m %}
+  <form method="post" action="/client/{{ f.id }}/devis/{{ p.reference }}/mail" class="en-ligne">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}"><button class="principal">Préparer le mail</button>
+    <span class="discret">Objet et texte écrits d'après le devis, à relire.</span>
+  </form>
+  {% else %}
+  <form method="post" action="/client/{{ f.id }}/devis/{{ p.reference }}/mail">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}">
+    <dl class="entete-mail"><dt>À</dt><dd>{{ destinataire_devis }}</dd><dt>Répondre à</dt><dd>contact@exemple.fr</dd>
+      <dt>Pièce jointe</dt><dd>{{ nom_pdf_courant }} · {{ p.taille|ko }}</dd></dl>
+    <label>Objet <input name="objet" value="{{ m.objet }}" maxlength="200" required></label>
+    <textarea name="texte" rows="16" maxlength="10000" required aria-label="Texte du mail">{{ m.texte }}</textarea>
+    <p class="actions-ligne"><button class="secondaire">Enregistrer le brouillon</button>
+      <span class="discret">Le mail part en texte et en HTML simple (sans image ni lien de suivi).</span></p>
+  </form>
+  <p class="actions-ligne">
+    <a class="bouton secondaire" href="/client/{{ f.id }}/devis/{{ p.reference }}/mail.eml">Télécharger en .eml</a>
+    {% if mode_envoi %}
+    <form method="post" action="/client/{{ f.id }}/devis/{{ p.reference }}/envoyer" class="en-ligne"
+          data-confirmer="{{ 'SIMULATION : ' if mode_envoi == 'simulation' else '' }}Envoyer à {{ destinataire_devis }} ?&#10;Objet : {{ m.objet }}&#10;Pièce jointe : {{ nom_pdf_courant }} ({{ p.taille|ko }})">
+      <input type="hidden" name="csrf" value="{{ s.csrf }}"><button class="principal">Envoyer{{ ' (simulation)' if mode_envoi == 'simulation' else '' }}</button>
+    </form>
+    {% else %}<span class="discret">Envoi direct désactivé : téléchargez le .eml, envoyez-le depuis votre messagerie, puis marquez-le comme envoyé.</span>{% endif %}
+  </p>
+  {% endif %}
+  <form method="post" action="/client/{{ f.id }}/devis/{{ p.reference }}/marquer-envoye" class="en-ligne"
+        data-confirmer="Marquer {{ p.reference }} comme envoyé (aucun mail ne part) ?">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}">
+    <input type="date" name="envoye_le" value="{{ aujourdhui }}" max="{{ aujourdhui }}" aria-label="Date d'envoi" required>
+    <button class="secondaire">Marquer comme envoyé</button>
+  </form>
+  {% endif %}
+
+  {% if pdfs|length > 1 %}
+  <h3>Versions</h3>
+  <ul>{% for v in pdfs %}<li><a href="/client/{{ f.id }}/devis/{{ v.reference }}.pdf">{{ v.reference }}</a> · {{ v.cree|date }}
+    {% if envoyes.get(v.reference) %}<span class="pastille vert">envoyée{{ ' (simulation)' if envoyes[v.reference].mode == 'simulation' else '' }}</span>{% endif %}
+    {% if not loop.first %}<span class="discret">remplacée</span>{% endif %}</li>{% endfor %}</ul>
+  {% endif %}
+  {% endif %}
+</section>
+{% endif %}
+
+{% if paiements or f.statut in apres_validation or f.statut in ('devis_en_cours', 'archive') %}
+{% set recu = paiements|sum(attribute='montant_centimes') %}
+{% set valide = devis.total if devis and devis.job.valide else None %}
+<section class="carte" id="paiements">
+  <h2>Paiements reçus</h2>
+  <p>Reçu : <b>{{ euros(recu) }}</b>{% if valide is not none %} sur un devis validé de {{ euros(valide) }}
+    · {% if recu > valide %}<strong>{{ euros(recu - valide) }} de plus que le devis</strong>{% else %}reste {{ euros(valide - recu) }}{% endif %}{% endif %}</p>
+  {% if paiements %}
+  <div class="table-defile"><table class="liste compacte">
+    <thead><tr><th>Date</th><th>Nature</th><th class="nombre">Montant</th><th></th></tr></thead>
+    <tbody>{% for p in paiements %}
+    <tr><td class="nowrap">{{ p.recu_le[8:] }}/{{ p.recu_le[5:7] }}/{{ p.recu_le[:4] }}</td><td>{{ p.nature|capitalize }}</td><td class="nombre nowrap">{{ euros(p.montant_centimes) }}</td>
+      <td><form method="post" action="/client/{{ f.id }}/paiement/{{ p.n }}/supprimer" class="en-ligne"
+                data-confirmer="Supprimer ce paiement ({{ euros(p.montant_centimes) }} du {{ p.recu_le[8:] }}/{{ p.recu_le[5:7] }}/{{ p.recu_le[:4] }}) ?">
+        <input type="hidden" name="csrf" value="{{ s.csrf }}"><button class="secondaire" aria-label="Supprimer ce paiement" title="Supprimer ce paiement">×</button></form></td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% endif %}
+  {% set ps = paiement_saisi or {} %}
+  <form method="post" action="/client/{{ f.id }}/paiement" class="en-ligne paiement">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}">
+    <select name="nature" aria-label="Nature du paiement">
+      <option value="acompte"{% if ps.nature != 'solde' %} selected{% endif %}>Acompte</option>
+      <option value="solde"{% if ps.nature == 'solde' %} selected{% endif %}>Solde</option></select>
+    <input name="montant" inputmode="decimal" maxlength="14" placeholder="Montant en €" aria-label="Montant en euros" value="{{ ps.montant }}" required>
+    <input type="date" name="recu_le" value="{{ ps.recu_le or aujourdhui }}" max="{{ aujourdhui }}" aria-label="Date de réception" required>
+    <button class="principal">Enregistrer</button>
+  </form>
+  <p class="discret">Saisie manuelle, à faire quand l'argent est sur le compte. Suivi indicatif pour l'onglet
+    Comptabilité : il ne remplace pas le livre des recettes. Chaque saisie et suppression est inscrite au journal.</p>
+</section>
+{% endif %}
+
+{% if dossiers_actif %}
+<section class="carte" id="fichiers">
+  <h2>Fichiers</h2>
+  <form method="get" action="/client/{{ f.id }}#fichiers" class="en-ligne">
+    <input type="search" name="q" value="{{ cherche }}" maxlength="80" placeholder="Rechercher un fichier" aria-label="Rechercher un fichier">
+    <button class="secondaire">Rechercher</button>{% if cherche %} <a href="/client/{{ f.id }}#fichiers">Tout afficher</a>{% endif %}
+  </form>
+  {% for libelle_cat, es in fichiers %}{% if es %}
+  <h3>{{ libelle_cat }} <span class="discret">({{ es|length }})</span></h3>
+  <div class="table-defile"><table class="liste compacte">
+    <thead><tr><th>Nom</th><th>Date</th><th class="nombre">Taille</th></tr></thead>
+    <tbody>{% for e in es %}
+    <tr><td><a href="/client/{{ f.id }}/fichier?chemin={{ e.chemin|urlencode }}">{{ e.nom }}</a>{% if e.alerte %} <span class="pastille rouge">{{ e.alerte }}</span>{% endif %}</td>
+      <td class="nowrap">{{ e.date|date }}</td><td class="nombre nowrap">{{ e.taille|ko }}</td></tr>
+    {% endfor %}</tbody></table></div>
+  {% endif %}{% else %}{% endfor %}
+  {% if not fichiers|selectattr('1')|list %}<p class="vide">{% if cherche %}Aucun fichier ne correspond à « {{ cherche }} ».{% else %}Aucun fichier pour l'instant.{% endif %}</p>{% endif %}
+  <p class="discret">Dossier du client sur le Mac : copies des messages et pièces, dossiers envoyés à l'agent, devis, PDF et mails. Factures et acomptes : dossiers prévus, encore vides. Les fichiers ne sont jamais ouverts par le panel ; chaque téléchargement est inscrit au journal.</p>
+</section>
+{% endif %}
+
+<section class="carte" id="reponse">
+  <h2>Réponse au client</h2>
+  {% if attente %}
+  <p class="bandeau info" role="status">Envoi en cours… La page se met à jour toute seule.</p>
+  {% elif not envoi_actif %}
+  <p>L'envoi de mails n'est pas configuré sur ce panel.</p>
+  {% elif not destinataire %}
+  <p>Pas d'adresse e-mail fiable pour ce client : répondez-lui par téléphone.</p>
+  {% else %}
+  <form method="post" action="/client/{{ f.id }}/repondre" data-confirmer="Envoyer ce mail à {{ destinataire }} ?">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}">
+    <dl class="entete-mail"><dt>À</dt><dd>{{ destinataire }}</dd><dt>Objet</dt><dd>{{ objet }}</dd></dl>
+    <textarea name="corps" rows="18" maxlength="10000" required aria-label="Texte du mail">{{ corps }}</textarea>
+    <p class="actions-ligne"><button class="principal">Envoyer</button>
+      <span class="discret">Préparé automatiquement à partir de la demande : relisez et retouchez avant d'envoyer.</span></p>
+  </form>
+  {% endif %}
+</section>
+
+<section class="carte" id="supprimer">
+  <h2>Supprimer ce dossier</h2>
+  <p class="discret">Efface du Mac tous ses messages, pièces jointes, réponses, devis, notes et sa fiche. Irréversible.
+    Ses mails de la boîte contact@exemple.fr (reçus de lui et envoyés à lui) partent dans la Corbeille de la
+    messagerie au prochain passage de la relève (à vider depuis la messagerie pour les effacer). Sans action de ta
+    part, un dossier sans aucun échange depuis 3 ans est effacé automatiquement (sa boîte mail n'est alors pas touchée).</p>
+  <div class="actions-ligne">
+  <form method="post" action="/client/{{ f.id }}/supprimer" class="en-ligne"
+        data-confirmer="Supprimer définitivement le dossier de {{ f.email or 'ce client' }} et mettre ses mails à la Corbeille ?">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}"><input type="hidden" name="action" value="supprimer">
+    <button class="secondaire">Supprimer</button>
+  </form>
+  {% if f.email %}
+  <form method="post" action="/client/{{ f.id }}/supprimer" class="en-ligne"
+        data-confirmer="Spam : supprimer le dossier, mettre ses mails à la Corbeille ET ignorer désormais tout mail de {{ f.email }} ?">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}"><input type="hidden" name="action" value="spam">
+    <button class="danger">Spam : supprimer et bloquer l'adresse</button>
+  </form>
+  {% endif %}
+  </div>
+</section>
+
+<section class="carte" id="echanges">
+  <h2>Échanges</h2>
+  {% for x in echanges|reverse %}
+  {% if x.sens == 'recu' %}{% set d = x.d %}
+  <details class="echange recu" {% if loop.first %}open{% endif %}>
+    <summary><span class="pastille">reçu</span> {{ d.releve_le|date }} · {{ d.brut.objet or "(sans objet)" }}
+      {% if not d.analyse %}<span class="pastille jaune">analyse en attente</span>{% endif %}</summary>
+    <p class="discret">De : {{ d.brut.de.nom or "" }} &lt;{{ d.brut.de.email or "" }}&gt;
+      {% if d.brut.repondre_a %} · Répondre à : {{ d.brut.repondre_a.email or "" }}{% endif %}</p>
+    {% if d.brut.texte_masque_detecte %}<p class="bandeau jaune">Ce mail contenait du texte masqué (HTML invisible), balisé [TEXTE MASQUÉ] ci-dessous.</p>{% endif %}
+    <pre class="brut">{{ d.brut.texte }}</pre>
+    {% if d.brut.pieces_jointes %}
+    <p class="discret">Pièces jointes (jamais ouvertes par le système) :
+      {% for p in d.brut.pieces_jointes %}{{ p.nom or "(sans nom)" }} · {{ p.type_declare }} · {{ (p.taille / 1024)|round(1) }} Kio{% if not loop.last %} ; {% endif %}{% endfor %}</p>
+    {% endif %}
+  </details>
+  {% else %}{% set e = x.e %}
+  <details class="echange envoye">
+    <summary>{% if e.statut == 'envoye' %}<span class="pastille vert">envoyé</span> {{ e.envoye_le|date }} à {{ e.destinataire }}
+      {% else %}<span class="pastille rouge">non envoyé</span> {{ e.traite_le|date }} · {{ e.erreur }}{% endif %}</summary>
+    <pre class="brut">{{ e.corps }}</pre>
+  </details>
+  {% endif %}
+  {% endfor %}
+</section>
+{% endblock %}

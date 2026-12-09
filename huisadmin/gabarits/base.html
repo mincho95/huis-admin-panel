@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{% block titre %}Demandes{% endblock %} · Huis admin</title>
+<link rel="stylesheet" href="/statique/panel.css">
+<script src="/statique/panel.js" defer></script>
+{% block tete %}{% endblock %}
+</head>
+<body>
+{% if s %}
+<header class="entete">
+  <a class="marque" href="/">Huis <span>admin</span></a>
+  <nav>
+    <a href="/">Demandes</a>
+    <a href="/calendrier">Calendrier</a>
+    <a href="/comptabilite">Comptabilité</a>
+    <a href="/journal">Journal</a>
+    <form method="post" action="/deconnexion">
+      <input type="hidden" name="csrf" value="{{ s.csrf }}">
+      <button class="lien">Déconnexion ({{ s.login }})</button>
+    </form>
+  </nav>
+</header>
+{% endif %}
+<main>
+{% block contenu %}{% endblock %}
+</main>
+</body>
+</html>

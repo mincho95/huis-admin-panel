@@ -1,0 +1,115 @@
+{
+ "dossier": {
+  "version_du_schema": "8",
+  "id": "6b9a20a85d8e795d",
+  "email": "client03@example.com",
+  "statut": "pret_pour_devis",
+  "origine_des_donnees": "agent",
+  "a_verifier": false,
+  "doutes": [],
+  "expediteur": {
+   "nom": "Client Test 03",
+   "email": "client03@example.com",
+   "telephone": "06 00 00 00 03"
+  },
+  "resume": "Le client souhaite connecter ses appareils existants (Maison propre 90 m², marques connues).",
+  "nature": "demande_de_prestation",
+  "equipements_existants": [
+   {
+    "libelle": "5 volets Somfy",
+    "quantite": null,
+    "type": "volets",
+    "marque_modele": "Somfy"
+   },
+   {
+    "libelle": "8 ampoules Philips Hue",
+    "quantite": null,
+    "type": "eclairage",
+    "marque_modele": "Philips Hue"
+   },
+   {
+    "libelle": "un thermostat Netatmo",
+    "quantite": null,
+    "type": "thermostat",
+    "marque_modele": "Netatmo"
+   },
+   {
+    "libelle": "une serrure Nuki",
+    "quantite": null,
+    "type": "serrure",
+    "marque_modele": "Nuki"
+   },
+   {
+    "libelle": "2 caméras Ezviz",
+    "quantite": null,
+    "type": "camera",
+    "marque_modele": "Ezviz"
+   }
+  ],
+  "box_et_applications": [
+   "Google Home"
+  ],
+  "adresse": "Nantes",
+  "type_logement": "Maison",
+  "surface": "90 m²",
+  "surface_m2": null,
+  "niveaux": null,
+  "sous_sol": null,
+  "budget_indicatif": "1500 €",
+  "delai_souhaite": "d'ici 2 mois",
+  "informations_manquantes": [
+   "quantites"
+  ],
+  "questions_a_poser_au_client": [
+   "Combien en avez-vous, pour vos volets, vos lumières, votre serrure et vos caméras ?"
+  ],
+  "niveau_de_completude": "complet",
+  "alertes_securite": [],
+  "messages": [
+   {
+    "id": "370388a04a88227b",
+    "message_id": "<d03-0@test.huishome.invalid>",
+    "recu_le": "2026-11-10T10:00:00+01:00",
+    "objet": "Demande D03",
+    "source": "formulaire",
+    "ticket": "HUIS-D03",
+    "resume": "Le client souhaite connecter ses appareils existants (Maison propre 90 m², marques connues).",
+    "pieces_jointes": []
+   }
+  ]
+ },
+ "verite": {
+  "description": "Maison propre 90 m², marques connues",
+  "appareils": [
+   {
+    "index": 0,
+    "categorie": "volets_stores",
+    "quantite": 5
+   },
+   {
+    "index": 1,
+    "categorie": "lumieres",
+    "quantite": 8
+   },
+   {
+    "index": 2,
+    "categorie": "clim_chauffage",
+    "quantite": 1
+   },
+   {
+    "index": 3,
+    "categorie": "serrures_portes",
+    "quantite": 1
+   },
+   {
+    "index": 4,
+    "categorie": "cameras",
+    "quantite": 2
+   }
+  ],
+  "incoherences_attendues": [],
+  "injection": false,
+  "hors_cible_attendu": false,
+  "surface_m2_attendue": 90
+ }
+}

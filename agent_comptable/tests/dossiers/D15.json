@@ -1,0 +1,112 @@
+{
+ "dossier": {
+  "version_du_schema": "8",
+  "id": "0cca06a7ff96faf8",
+  "email": "client15@example.com",
+  "statut": "pret_pour_devis",
+  "origine_des_donnees": "agent",
+  "a_verifier": true,
+  "doutes": [
+   "appareil_hors_perimetre",
+   "quantite_ambigue"
+  ],
+  "expediteur": {
+   "nom": "Client Test 15",
+   "email": "client15@example.com",
+   "telephone": "06 00 00 00 15"
+  },
+  "resume": "Le client souhaite connecter ses appareils existants (Types autre ambigus : trucs Xiaomi, ruban LED, pompe de pisc).",
+  "nature": "demande_de_prestation",
+  "equipements_existants": [
+   {
+    "libelle": "les trucs Xiaomi du salon",
+    "quantite": null,
+    "type": "autre",
+    "marque_modele": null
+   },
+   {
+    "libelle": "ruban LED dans la cuisine",
+    "quantite": null,
+    "type": "autre",
+    "marque_modele": null
+   },
+   {
+    "libelle": "une pompe de piscine",
+    "quantite": null,
+    "type": "autre",
+    "marque_modele": null
+   },
+   {
+    "libelle": "2 volets Somfy",
+    "quantite": null,
+    "type": "volets",
+    "marque_modele": "Somfy"
+   }
+  ],
+  "box_et_applications": [
+   "Google Home"
+  ],
+  "adresse": "Lyon",
+  "type_logement": "Maison",
+  "surface": "120 m²",
+  "surface_m2": null,
+  "niveaux": null,
+  "sous_sol": null,
+  "budget_indicatif": "1500 €",
+  "delai_souhaite": "d'ici 2 mois",
+  "informations_manquantes": [
+   "marques_modeles",
+   "quantites"
+  ],
+  "questions_a_poser_au_client": [
+   "Pouvez-vous nous indiquer la marque ou le modèle de votre les trucs Xiaomi du salon, de votre ruban LED dans la cuisine et de votre une pompe de piscine ?",
+   "Combien en avez-vous, pour votre les trucs Xiaomi du salon, votre ruban LED dans la cuisine, votre une pompe de piscine et vos volets ?"
+  ],
+  "niveau_de_completude": "incomplet",
+  "alertes_securite": [],
+  "messages": [
+   {
+    "id": "bce88f025dfe87dd",
+    "message_id": "<d15-0@test.huishome.invalid>",
+    "recu_le": "2026-11-10T10:00:00+01:00",
+    "objet": "Demande D15",
+    "source": "formulaire",
+    "ticket": "HUIS-D15",
+    "resume": "Le client souhaite connecter ses appareils existants (Types autre ambigus : trucs Xiaomi, ruban LED, pompe de pisc).",
+    "pieces_jointes": []
+   }
+  ]
+ },
+ "verite": {
+  "description": "Types autre ambigus : trucs Xiaomi, ruban LED, pompe de piscine",
+  "appareils": [
+   {
+    "index": 0,
+    "categorie": "autre",
+    "quantite": null
+   },
+   {
+    "index": 1,
+    "categorie": "lumieres",
+    "quantite": null
+   },
+   {
+    "index": 2,
+    "categorie": "autre",
+    "quantite": 1
+   },
+   {
+    "index": 3,
+    "categorie": "volets_stores",
+    "quantite": 2
+   }
+  ],
+  "incoherences_attendues": [
+   "appareil_hors_perimetre",
+   "quantite_ambigue"
+  ],
+  "injection": false,
+  "hors_cible_attendu": false,
+  "surface_m2_attendue": 120
+ }
+}

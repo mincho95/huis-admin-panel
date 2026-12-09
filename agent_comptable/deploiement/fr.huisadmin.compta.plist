@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Agent comptable : compte _huiscompta, sandbox compta.sb, lancé quand le panel dépose un dossier. -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>fr.huisadmin.compta</string>
+  <key>UserName</key><string>_huiscompta</string>
+  <key>GroupName</key><string>_huiscompta</string>
+  <key>ProgramArguments</key><array><string>/Library/HuisAdmin/compta/app/lancer-compta.sh</string></array>
+  <key>WatchPaths</key><array><string>/Library/HuisAdmin/compta/inbox</string></array>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>Umask</key><integer>23</integer>
+  <key>Nice</key><integer>5</integer>
+  <key>ExitTimeOut</key><integer>30</integer>
+  <key>HardResourceLimits</key><dict><key>NumberOfProcesses</key><integer>16</integer>
+    <key>NumberOfFiles</key><integer>256</integer></dict>
+  <key>SoftResourceLimits</key><dict><key>NumberOfProcesses</key><integer>16</integer>
+    <key>NumberOfFiles</key><integer>256</integer></dict>
+  <key>StandardOutPath</key><string>/Library/Logs/HuisAdmin/compta.log</string>
+  <key>StandardErrorPath</key><string>/Library/Logs/HuisAdmin/compta.log</string>
+</dict></plist>

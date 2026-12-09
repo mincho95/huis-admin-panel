@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Sauvegarde chiffrée quotidienne à 3 h 30 (root : doit lire les données de tous les comptes). -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>fr.huisadmin.sauvegarde</string>
+  <key>ProgramArguments</key><array><string>/Library/HuisAdmin/app/sauvegarder.sh</string></array>
+  <key>StartCalendarInterval</key><dict><key>Hour</key><integer>3</integer><key>Minute</key><integer>30</integer></dict>
+  <key>StandardOutPath</key><string>/Library/Logs/HuisAdmin/sauvegarde.log</string>
+  <key>StandardErrorPath</key><string>/Library/Logs/HuisAdmin/sauvegarde.log</string>
+</dict></plist>

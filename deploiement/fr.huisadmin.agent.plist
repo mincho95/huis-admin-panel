@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Passerelle de l'agent d'analyse (LLM local), compte _huisagent, dans la sandbox agent.sb. -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>fr.huisadmin.agent</string>
+  <key>UserName</key><string>_huisagent</string>
+  <key>GroupName</key><string>_huisagent</string>
+  <key>ProgramArguments</key><array><string>/Library/HuisAdmin/app/lancer-agent.sh</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>Umask</key><integer>7</integer>
+  <key>StandardOutPath</key><string>/Library/Logs/HuisAdmin/agent.log</string>
+  <key>StandardErrorPath</key><string>/Library/Logs/HuisAdmin/agent.log</string>
+</dict></plist>

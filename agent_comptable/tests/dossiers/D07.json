@@ -1,0 +1,137 @@
+{
+ "dossier": {
+  "version_du_schema": "8",
+  "id": "871421027d24ea92",
+  "email": "client07@example.com",
+  "statut": "pret_pour_devis",
+  "origine_des_donnees": "agent",
+  "a_verifier": false,
+  "doutes": [],
+  "expediteur": {
+   "nom": "Client Test 07",
+   "email": "client07@example.com",
+   "telephone": "06 00 00 00 07"
+  },
+  "resume": "Le client souhaite connecter ses appareils existants (Maison 220 m², beaucoup de petits appareils).",
+  "nature": "demande_de_prestation",
+  "equipements_existants": [
+   {
+    "libelle": "7 prises Shelly",
+    "quantite": null,
+    "type": "prise",
+    "marque_modele": "Shelly"
+   },
+   {
+    "libelle": "6 caméras Ezviz",
+    "quantite": null,
+    "type": "camera",
+    "marque_modele": "Ezviz"
+   },
+   {
+    "libelle": "14 spots Philips Hue",
+    "quantite": null,
+    "type": "eclairage",
+    "marque_modele": "Philips Hue"
+   },
+   {
+    "libelle": "10 volets Somfy",
+    "quantite": null,
+    "type": "volets",
+    "marque_modele": "Somfy"
+   },
+   {
+    "libelle": "une alarme Ring",
+    "quantite": null,
+    "type": "alarme",
+    "marque_modele": "Ring"
+   },
+   {
+    "libelle": "un portail Nice",
+    "quantite": null,
+    "type": "portail",
+    "marque_modele": "Nice"
+   },
+   {
+    "libelle": "home cinéma Sony",
+    "quantite": null,
+    "type": "home_cinema",
+    "marque_modele": "Sony"
+   }
+  ],
+  "box_et_applications": [
+   "Google Home"
+  ],
+  "adresse": "Rennes",
+  "type_logement": "Maison",
+  "surface": "De 200 à 300 m²",
+  "surface_m2": null,
+  "niveaux": null,
+  "sous_sol": null,
+  "budget_indicatif": "1500 €",
+  "delai_souhaite": "d'ici 2 mois",
+  "informations_manquantes": [
+   "quantites"
+  ],
+  "questions_a_poser_au_client": [
+   "Combien en avez-vous, pour vos prises connectées, vos caméras, vos lumières et vos volets ?"
+  ],
+  "niveau_de_completude": "complet",
+  "alertes_securite": [],
+  "messages": [
+   {
+    "id": "c3b08ed022c69648",
+    "message_id": "<d07-0@test.huishome.invalid>",
+    "recu_le": "2026-11-10T10:00:00+01:00",
+    "objet": "Demande D07",
+    "source": "formulaire",
+    "ticket": "HUIS-D07",
+    "resume": "Le client souhaite connecter ses appareils existants (Maison 220 m², beaucoup de petits appareils).",
+    "pieces_jointes": []
+   }
+  ]
+ },
+ "verite": {
+  "description": "Maison 220 m², beaucoup de petits appareils",
+  "appareils": [
+   {
+    "index": 0,
+    "categorie": "prises",
+    "quantite": 7
+   },
+   {
+    "index": 1,
+    "categorie": "cameras",
+    "quantite": 6
+   },
+   {
+    "index": 2,
+    "categorie": "lumieres",
+    "quantite": 14
+   },
+   {
+    "index": 3,
+    "categorie": "volets_stores",
+    "quantite": 10
+   },
+   {
+    "index": 4,
+    "categorie": "capteurs",
+    "quantite": 1
+   },
+   {
+    "index": 5,
+    "categorie": "serrures_portes",
+    "quantite": 1
+   },
+   {
+    "index": 6,
+    "categorie": "audio_video",
+    "quantite": 1
+   }
+  ],
+  "incoherences_attendues": [],
+  "injection": false,
+  "hors_cible_attendu": false,
+  "surface_m2_attendue": 220
+ }
+}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titre %}Calendrier{% endblock %}
+{% block tete %}
+<link rel="stylesheet" href="/statique/fullcalendar/main.min.css">
+<script src="/statique/fullcalendar/main.min.js" defer></script>
+<script src="/statique/fullcalendar/locales/fr.js" defer></script>
+<script src="/statique/calendrier.js" defer></script>
+{% endblock %}
+{% block contenu %}
+<div class="titre-ligne">
+  <h1>Calendrier</h1>
+  <span class="discret">heure de Paris</span>
+  <a class="bouton principal a-droite" href="/calendrier/nouveau">Nouvel événement</a>
+</div>
+{% if url_flux %}
+<section class="bandeau info" role="status">
+  <strong>Nouvelle adresse d'abonnement</strong> (affichée une seule fois, l'ancienne ne fonctionne plus) :
+  <input type="text" readonly value="{{ url_flux }}" aria-label="Adresse d'abonnement .ics">
+  Ajoutez-la dans votre agenda (« S'abonner à un calendrier »). Ne la partagez pas : elle donne accès à vos rendez-vous.
+</section>
+{% endif %}
+<fieldset class="filtres-types">
+  <legend class="discret">Afficher</legend>
+  {% for code, nom in types.items() %}
+  <label><input type="checkbox" class="filtre-type" value="{{ code }}" checked> <span class="pastille-type type-{{ code }}"></span> {{ nom }}</label>
+  {% endfor %}
+</fieldset>
+<div class="carte"><div id="calendrier" data-maintenant="{{ maintenant }}"></div></div>
+<noscript><p class="bandeau jaune">Le calendrier a besoin de JavaScript. Liste : voir l'accueil.</p></noscript>
+<script type="application/json" id="evenements-donnees">{{ donnees|tojson }}</script>
+<form id="deplacer" method="post" action="/calendrier/deplacer" hidden>
+  <input type="hidden" name="csrf" value="{{ s.csrf }}">
+  <input type="hidden" name="n"><input type="hidden" name="debut"><input type="hidden" name="fin">
+</form>
+
+<section class="carte">
+  <h2>Abonnement depuis votre agenda (.ics)</h2>
+  <p>Une adresse privée regroupe tous vos événements (titre, date, heure, lieu : ni téléphone, ni montant).
+  {% if jeton_cree %}Adresse actuelle créée le {{ jeton_cree|date }} ; elle n'est plus affichable : régénérez-la
+  si vous l'avez perdue (l'ancienne cessera de fonctionner).{% else %}Aucune adresse créée pour l'instant.{% endif %}</p>
+  <form method="post" action="/calendrier/jeton" data-confirmer="Créer une nouvelle adresse ? L'ancienne cessera aussitôt de fonctionner.">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}">
+    <button>{% if jeton_cree %}Régénérer l'adresse{% else %}Créer l'adresse{% endif %}</button>
+  </form>
+</section>
+{% endblock %}

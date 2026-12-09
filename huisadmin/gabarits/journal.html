@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titre %}Journal{% endblock %}
+{% block contenu %}
+<h1>Journal d'audit <span class="discret">(200 dernières entrées)</span></h1>
+<div class="table-defile">
+<table class="liste">
+  <thead><tr><th>Quand</th><th>Compte</th><th>IP</th><th>Action</th><th>Demande</th><th>Détail</th></tr></thead>
+  <tbody>
+  {% for l in lignes %}
+  <tr><td class="nowrap">{{ l.quand|date }}</td><td>{{ l.login or "—" }}</td><td>{{ l.ip or "—" }}</td>
+      <td>{{ l.action }}</td><td>{% if l.cible and l.cible|length == 16 and "/" not in l.cible %}<a href="/client/{{ l.cible }}">{{ l.cible }}</a>{% else %}{{ l.cible or "" }}{% endif %}</td>
+      <td>{{ l.detail or "" }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

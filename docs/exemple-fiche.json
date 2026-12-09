@@ -1,0 +1,59 @@
+{
+ "version_du_schema": "8",
+ "id": "0000000000000003",
+ "email": "kevin31@example.com",
+ "statut": "nouveau",
+ "origine_des_donnees": "agent",
+ "a_verifier": false,
+ "doutes": [],
+ "expediteur": {
+  "nom": "kevin",
+  "email": "kevin31@example.com",
+  "telephone": "0612345604"
+ },
+ "resume": "Le client souhaite centraliser le contrôle de ses caméras Ezviz et de son alarme Verisure sur son téléphone sans abonnement.",
+ "nature": "demande_de_prestation",
+ "equipements_existants": [
+  {
+   "libelle": "3 camras ezviz",
+   "quantite": null,
+   "type": "camera",
+   "marque_modele": "ezviz"
+  },
+  {
+   "libelle": "une alarm verisure",
+   "quantite": null,
+   "type": "alarme",
+   "marque_modele": "verisure"
+  }
+ ],
+ "box_et_applications": [],
+ "adresse": "toulouze",
+ "type_logement": "Maison",
+ "surface": "De 100 à 200 m²",
+ "surface_m2": null,
+ "niveaux": null,
+ "sous_sol": null,
+ "budget_indicatif": "800e",
+ "delai_souhaite": "c urgent",
+ "informations_manquantes": [
+  "box_et_applications"
+ ],
+ "questions_a_poser_au_client": [
+  "Utilisez-vous déjà une box, une application ou un assistant vocal pour piloter vos appareils (Home Assistant, Google Home, Alexa, application du fabricant…) ?"
+ ],
+ "niveau_de_completude": "complet",
+ "alertes_securite": [],
+ "messages": [
+  {
+   "id": "0000000000000003",
+   "message_id": "<f04@test.huishome.invalid>",
+   "recu_le": "2026-11-04T10:03:00+01:00",
+   "objet": "Demande d'entretien — kevin",
+   "source": "formulaire",
+   "ticket": "HUIS-F04",
+   "resume": "Le client souhaite centraliser le contrôle de ses caméras Ezviz et de son alarme Verisure sur son téléphone sans abonnement.",
+   "pieces_jointes": []
+  }
+ ]
+}

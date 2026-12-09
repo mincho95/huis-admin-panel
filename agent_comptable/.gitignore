@@ -1,0 +1,14 @@
+# Jamais dans git : poids des modèles, files de travail, secrets, journaux, vrais dossiers clients.
+modeles/
+*.gguf
+inbox/
+outbox/
+prive/
+.env
+.env.*
+*.key
+*.pem
+*.log
+__pycache__/
+*.sqlite*
+dossiers_reels/

@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block titre %}Comptabilité{% endblock %}
+{% macro barres(lignes, classe="") %}
+{# lignes = [(libellé, valeur, texte affiché)] ; barres en SVG (attributs, pas de style inline : CSP) #}
+{% set m = lignes|map(attribute=1)|max if lignes else 0 %}
+<div class="barres {{ classe }}">
+{% for lib, v, txt in lignes %}
+  <span class="b-lib">{{ lib }}</span>
+  <svg class="b-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect height="10" width="{{ (100 * v / m) if m else 0 }}"/></svg>
+  <span class="b-val">{{ txt }}</span>
+{% endfor %}
+</div>
+{% endmacro %}
+{% macro qs(p=None, st=None, t=None, o=None) -%}
+?periode={{ p or periode }}&statut={{ st if st is not none else (filtre or '') }}&tri={{ t or tri }}&ordre={{ o or ordre }}
+{%- endmacro %}
+{% block contenu %}
+{% if demo %}<p class="bandeau jaune" role="status"><strong>MODE DÉMO</strong> : {{ nb_total }} dossiers
+SYNTHÉTIQUES générés en mémoire (aucun vrai client). Visible seulement en local.</p>{% endif %}
+<div class="titre-ligne">
+  <h1>Comptabilité</h1>
+  <span class="discret">« Suggéré » et « validé » sont des devis ; « encaissé » = paiements saisis dans les dossiers.</span>
+</div>
+<nav class="onglets" aria-label="Période">
+  {% for p, lib in [("7j", "7 jours"), ("30j", "30 jours"), ("90j", "90 jours"), ("tout", "Tout")] %}
+  <a href="/comptabilite{{ qs(p=p) }}" {% if periode == p %}aria-current="page"{% endif %}>{{ lib }}</a>
+  {% endfor %}
+</nav>
+<p class="discret">Période : dossiers <em>reçus</em> {% if debut %}depuis le {{ debut|jour }}{% else %}depuis le début{% endif %}
+(heure de Paris). Chaque dossier est suivi jusqu'à aujourd'hui.</p>
+
+{% if not i.compteurs.demandes %}
+<p class="carte vide">Aucune donnée sur la période.</p>
+{% else %}
+{% set c, m, mg, e = i.compteurs, i.montants, i.marge, i.encaissements %}
+<section class="kpis" aria-label="Indicateurs">
+  <div class="kpi"><span>Demandes reçues</span><b>{{ c.demandes }}</b></div>
+  <div class="kpi"><span>Informations complètes</span><b>{{ c.complets }}</b><small>{{ c.taux_complets|pct }} des demandes</small></div>
+  <div class="kpi"><span>Devis suggérés</span><b>{{ c.suggeres }}</b><small>{{ c.taux_suggere|pct }} des dossiers complets</small></div>
+  <div class="kpi"><span>Devis validés</span><b>{{ c.valides }}</b><small>{{ c.taux_valide|pct }} des suggérés</small></div>
+  <div class="kpi"><span>Devis PDF générés / envoyés</span><b>{{ c.generes }} / {{ c.envoyes }}</b><small>statut actuel des dossiers</small></div>
+  <div class="kpi"><span>Hors cible / en échec</span><b>{{ c.hors_cible }} / {{ c.en_echec }}</b></div>
+  <div class="kpi"><span>Total des devis suggérés</span><b>{{ m.total_suggere|eur0 }}</b><small>{{ m.nb_suggeres }} devis</small></div>
+  <div class="kpi"><span>Total des devis validés</span><b>{{ m.total_valide|eur0 }}</b><small>{{ m.nb_valides }} devis</small></div>
+  <div class="kpi"><span>Devis suggéré moyen / médian</span><b>{{ m.moyen|eur0 }}</b><small>médian {{ m.median|eur0 }}</small></div>
+  <div class="kpi"><span>Écart validé − suggéré</span><b>{{ m.ecart_moyen|eur0(signe=True) }}</b>
+    <small>{% if m.nb_compares %}en moyenne ; écart absolu {{ m.ecart_moyen_abs_pct|pct }} sur {{ m.nb_compares }} devis{% else %}aucun devis validé{% endif %}</small></div>
+  <div class="kpi"><span>Marge estimée (devis suggérés)</span><b>{{ mg.suggeres.net|eur0 }}</b>
+    <small>{% if mg.suggeres.heures %}≈ {{ mg.suggeres.heures|nb0 }} h, {{ mg.suggeres.net_par_heure|eur0 }}/h nets{% else %}—{% endif %}</small></div>
+  <div class="kpi"><span>Marge estimée (devis validés)</span><b>{{ mg.valides.net|eur0 }}</b>
+    <small>{% if mg.valides.heures %}≈ {{ mg.valides.heures|nb0 }} h, {{ mg.valides.net_par_heure|eur0 }}/h nets{% else %}—{% endif %}</small></div>
+  <div class="kpi"><span>Encaissé (saisi)</span><b>{{ e.encaisse|eur0 }}</b>
+    <small>{{ e.nb }} paiement(s) : acomptes {{ e.acomptes|eur0 }}, soldes {{ e.soldes|eur0 }}</small></div>
+  <div class="kpi"><span>Reste à encaisser</span><b>{{ e.reste|eur0 }}</b>
+    <small>{% if m.nb_valides %}{{ e.taux_encaisse|pct }} des devis validés payés · {{ e.valides_sans_paiement }} sans aucun paiement{% else %}aucun devis validé{% endif %}</small></div>
+</section>
+<p class="discret">Marge estimée = devis − coût du matériel − cotisations, calculée par le moteur de l'agent avec la grille
+tarifaire, sur la suggestion d'origine : les corrections de Paul n'y sont pas reportées.</p>
+
+<div class="graphes">
+<section class="carte">
+  <h2>Entonnoir</h2>
+  {{ barres(i.entonnoir|map("entonnoir")|list, "large") }}
+</section>
+<section class="carte">
+  <h2>Dossiers par statut</h2>
+  {{ barres(i.statuts|map("statut_barre")|list) }}
+</section>
+<section class="carte">
+  <h2>Délais</h2>
+  <ul class="delais">{% for d in i.delais %}
+    <li><span>{{ d.libelle }}</span><b>{{ d.moyenne|jours }}</b>
+      <small>en moyenne · médiane {{ d.mediane|jours }} · {{ d.n }} dossier(s)</small></li>{% endfor %}
+  </ul>
+</section>
+<section class="carte">
+  <h2>Demandes et devis suggérés par semaine</h2>
+  {% set s = i.semaines %}
+  {% if s %}
+  {% set mn = s|map(attribute=1)|max %}{% set mm = s|map(attribute=2)|max %}
+  <p class="legende"><span class="cle barre"></span> demandes (max {{ mn }} / semaine)
+    <span class="cle ligne"></span> montant suggéré (max {{ mm|eur0 }} / semaine)</p>
+  <svg class="semaines" viewBox="0 0 {{ s|length * 10 }} 100" preserveAspectRatio="none" role="img"
+       aria-label="Demandes et montant suggéré par semaine (tableau détaillé ci-dessous)">
+    {% for lundi, n, mt in s %}<rect x="{{ loop.index0 * 10 + 1.5 }}" width="7" y="{{ 100 - (95 * n / mn if mn else 0) }}" height="{{ 95 * n / mn if mn else 0 }}"/>{% endfor %}
+    {% if mm %}<polyline vector-effect="non-scaling-stroke" points="{% for lundi, n, mt in s %}{{ loop.index0 * 10 + 5 }},{{ 100 - 95 * mt / mm }} {% endfor %}"/>{% endif %}
+  </svg>
+  <p class="axe"><span>{{ s[0][0]|jour }}</span><span>semaine du {{ s[-1][0]|jour }}</span></p>
+  <details><summary>Valeurs</summary>
+    <table class="liste compacte"><thead><tr><th>Semaine du</th><th>Demandes</th><th>Montant suggéré</th></tr></thead>
+    <tbody>{% for lundi, n, mt in s|reverse %}<tr><td>{{ lundi|jour }}</td><td>{{ n }}</td><td>{{ mt|eur0 }}</td></tr>{% endfor %}</tbody></table>
+  </details>
+  {% else %}<p class="vide">Aucune donnée sur la période.</p>{% endif %}
+</section>
+<section class="carte">
+  <h2>Devis suggérés par surface</h2>
+  {% if i.surfaces|sum(attribute=1) %}{{ barres(i.surfaces|map("compte")|list) }}{% else %}<p class="vide">Aucun devis suggéré sur la période.</p>{% endif %}
+  <h2 class="espace">… et par nombre d'appareils</h2>
+  {% if i.appareils|sum(attribute=1) %}{{ barres(i.appareils|map("compte")|list) }}{% else %}<p class="vide">Aucun devis suggéré sur la période.</p>{% endif %}
+</section>
+<section class="carte">
+  <h2>Appareils déclarés par catégorie</h2>
+  {% if i.categories %}{{ barres(i.categories|map("categorie")|list) }}
+  <p class="discret">Lignes d'appareils écrites par les clients (« 3 caméras » compte pour une ligne).</p>
+  {% else %}<p class="vide">Aucun appareil déclaré sur la période.</p>{% endif %}
+</section>
+<section class="carte">
+  <h2>Suggéré contre validé, dossier par dossier</h2>
+  {% set pts = i.points %}
+  {% if pts %}
+  {# axes de bas à haut : du plus petit au plus grand montant (± 5 %), pour ne pas tasser les points #}
+  {% set hi = [pts|map(attribute=1)|max, pts|map(attribute=2)|max]|max %}{% set lo = [pts|map(attribute=1)|min, pts|map(attribute=2)|min]|min %}
+  {% set B = [lo - (hi - lo) * 0.05 - 1, 0]|max %}{% set M = hi + (hi - lo) * 0.05 + 1 - B %}
+  <svg class="nuage" viewBox="-2 -2 104 104" role="img" aria-label="{{ pts|length }} devis : montant validé en fonction du montant suggéré">
+    <rect class="cadre" x="0" y="0" width="100" height="100"/>
+    <line x1="0" y1="100" x2="100" y2="0"/>
+    {% for id_, sg, vl in pts %}<circle cx="{{ 100 * (sg - B) / M }}" cy="{{ 100 - 100 * (vl - B) / M }}" r="1.6"><title>suggéré {{ sg|eur0 }}, validé {{ vl|eur0 }}</title></circle>{% endfor %}
+  </svg>
+  <p class="discret">Horizontal : suggéré ; vertical : validé (de {{ B|round|int|eur0 }} à {{ (B + M)|round|int|eur0 }}). Diagonale = validé tel quel ;
+    au-dessus, Paul a augmenté le devis.</p>
+  {% else %}<p class="vide">Aucun devis validé sur la période.</p>{% endif %}
+</section>
+<section class="carte">
+  <h2>Santé de l'agent comptable</h2>
+  {% set a = i.agent %}
+  {% if a.envois %}
+  <dl>
+    <dt>Résultats reçus</dt><dd>{{ a.envois }} : {{ a.succes }} suggestions, {{ a.echecs }} échecs ({{ a.taux_succes|pct }} de succès)</dd>
+    <dt>Classement à revoir à la main</dt><dd>{{ a.manuelle }} devis</dd>
+    <dt>Délai envoi → résultat</dt><dd>médiane {{ a.latence.mediane|secondes }}, max {{ a.latence.max|secondes }}</dd>
+    <dt>Durée du modèle</dt><dd>{% if a.duree_modele.n %}médiane {{ a.duree_modele.mediane|secondes }}, max {{ a.duree_modele.max|secondes }}{% else %}—{% endif %}</dd>
+    <dt>Appareils à confiance faible</dt><dd>{{ a.part_confiance_faible|pct }} de {{ a.appareils_analyses }} analysés</dd>
+    <dt>Modèle</dt><dd>{% for n, k in a.modeles %}{{ n }} ({{ k }}){% if not loop.last %}, {% endif %}{% endfor %}</dd>
+    <dt>Grille tarifaire</dt><dd>{% for n, k in a.grilles %}{{ n }} ({{ k }}){% if not loop.last %}, {% endif %}{% endfor %}</dd>
+  </dl>
+  {% if a.alertes %}<h3>Alertes les plus fréquentes</h3>{{ barres(a.alertes|map("categorie")|list) }}{% endif %}
+  {% else %}<p class="vide">Aucun résultat de l'agent sur la période.</p>{% endif %}
+</section>
+<section class="carte">
+  <h2>Seuil de franchise de TVA (estimation, à vérifier)</h2>
+  <p>Prestations encaissées en {{ jauge.annee }} : <b>{{ jauge.services|eur0 }}</b> sur un seuil de
+    {{ jauge.seuil|eur0 }} ({{ jauge.pct|pct }}) · tout compris {{ jauge.encaisse|eur0 }} encaissés.</p>
+  <svg class="jauge{% if jauge.pct >= 100 %} depasse{% endif %}" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="fond" width="100" height="6"/><rect width="{{ [jauge.pct, 100]|min }}" height="6"/></svg>
+  <p class="discret">D'après les paiements saisis à la main, à leur date de réception. La part « prestations » de chaque
+    paiement suit la répartition matériel / prestations du devis du moteur (tout le paiement si le dossier n'a pas de
+    devis chiffré). Si tous les devis validés en {{ jauge.annee }} étaient payés : {{ jauge.projection|eur0 }}
+    ({{ jauge.pct_projection|pct }}). Seul le livre des recettes fait foi. Seuil 2026 : service-public.fr (F21746),
+    vérifié le 16/11/2026.</p>
+</section>
+</div>
+{% endif %}
+
+<section class="carte" id="dossiers">
+  <div class="titre-ligne">
+    <h2>Dossiers</h2>
+    <span class="discret">{{ lignes|length }} dossier(s){% if lignes|length > affiches|length %}, {{ affiches|length }} affichés{% endif %}</span>
+    <span class="a-droite exports">Export CSV :
+      <a href="/comptabilite.csv{{ qs() }}&quoi=indicateurs">indicateurs</a> ·
+      <a href="/comptabilite.csv{{ qs() }}&quoi=dossiers">dossiers</a> ·
+      <a href="/comptabilite.csv{{ qs() }}&quoi=dossiers&noms=1">dossiers avec noms</a></span>
+  </div>
+  <form method="get" action="/comptabilite#dossiers" class="filtres">
+    <input type="hidden" name="periode" value="{{ periode }}">
+    <label>Statut <select name="statut"><option value="">Tous</option>
+      {% for st in statuts %}<option value="{{ st }}" {% if filtre == st %}selected{% endif %}>{{ st|libelle }}</option>{% endfor %}</select></label>
+    <label>Tri <select name="tri">{% for k, lib in tris %}<option value="{{ k }}" {% if tri == k %}selected{% endif %}>{{ lib }}</option>{% endfor %}</select></label>
+    <label>Ordre <select name="ordre"><option value="desc" {% if ordre == 'desc' %}selected{% endif %}>décroissant</option>
+      <option value="asc" {% if ordre == 'asc' %}selected{% endif %}>croissant</option></select></label>
+    <button>Filtrer</button>
+  </form>
+  {% if not lignes %}<p class="vide">Aucune donnée sur la période.</p>{% else %}
+  <div class="table-defile">
+  <table class="liste compacte">
+    <thead><tr><th>Reçu le</th><th>Client</th><th>Statut</th><th class="nombre">Surface</th><th class="nombre">Appareils</th><th class="nombre">Suggéré</th><th class="nombre">Validé</th><th class="nombre">Écart</th><th class="nombre">Encaissé</th></tr></thead>
+    <tbody>
+    {% for r in affiches %}
+    <tr>
+      <td class="nowrap">{{ r.recu|jour }}</td>
+      <td>{% if demo %}{{ r.nom }}{% else %}<a href="/client/{{ r.id }}">{{ r.nom or "(inconnu)" }}</a>{% endif %}
+        {% if r.hors_cible %}<span class="pastille jaune">hors cible</span>{% endif %}</td>
+      <td><span class="statut {{ r.statut }}">{{ r.statut|libelle }}</span></td>
+      <td class="nombre">{{ r.surface_m2 ~ " m²" if r.surface_m2 is not none else "—" }}</td>
+      <td class="nombre">{{ r.nb_appareils if r.nb_appareils is not none else "—" }}</td>
+      <td class="nombre nowrap">{{ r.total_suggere|eur0 }}</td>
+      <td class="nombre nowrap">{{ r.total_valide|eur0 }}</td>
+      <td class="nombre nowrap">{% if r.total_valide is not none and r.total_suggere %}{{ (r.total_valide - r.total_suggere)|eur0(signe=True) }}{% else %}—{% endif %}</td>
+      <td class="nombre nowrap">{{ r.encaisse|eur0 if r.encaisse else "—" }}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

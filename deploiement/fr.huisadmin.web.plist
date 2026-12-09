@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Panel d'administration, compte _huisweb, sandbox web.sb, relancé automatiquement. -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>fr.huisadmin.web</string>
+  <key>UserName</key><string>_huisweb</string>
+  <key>GroupName</key><string>_huisweb</string>
+  <key>ProgramArguments</key><array><string>/Library/HuisAdmin/app/lancer-web.sh</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>Umask</key><integer>23</integer>
+  <key>StandardOutPath</key><string>/Library/Logs/HuisAdmin/web.log</string>
+  <key>StandardErrorPath</key><string>/Library/Logs/HuisAdmin/web.log</string>
+</dict></plist>

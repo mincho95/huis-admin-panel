@@ -1,0 +1,114 @@
+{
+ "dossier": {
+  "version_du_schema": "8",
+  "id": "29bac384c78e4010",
+  "email": "client17@example.com",
+  "statut": "pret_pour_devis",
+  "origine_des_donnees": "agent",
+  "a_verifier": true,
+  "doutes": [
+   "doublon_probable",
+   "quantite_ambigue",
+   "appareil_hors_perimetre"
+  ],
+  "expediteur": {
+   "nom": "Client Test 17",
+   "email": "client17@example.com",
+   "telephone": "06 00 00 00 17"
+  },
+  "resume": "Le client souhaite connecter ses appareils existants (Doublon probable de caméras et ruban LED mal typé).",
+  "nature": "demande_de_prestation",
+  "equipements_existants": [
+   {
+    "libelle": "3 caméras Ezviz",
+    "quantite": null,
+    "type": "camera",
+    "marque_modele": "Ezviz"
+   },
+   {
+    "libelle": "trois cameras ezviz",
+    "quantite": null,
+    "type": "camera",
+    "marque_modele": "Ezviz"
+   },
+   {
+    "libelle": "ruban LED du salon",
+    "quantite": null,
+    "type": "autre",
+    "marque_modele": null
+   },
+   {
+    "libelle": "une pompe de piscine Zodiac",
+    "quantite": null,
+    "type": "autre",
+    "marque_modele": "Zodiac"
+   }
+  ],
+  "box_et_applications": [
+   "Google Home"
+  ],
+  "adresse": "Lyon",
+  "type_logement": "Maison",
+  "surface": "200 m²",
+  "surface_m2": null,
+  "niveaux": null,
+  "sous_sol": null,
+  "budget_indicatif": "1500 €",
+  "delai_souhaite": "d'ici 2 mois",
+  "informations_manquantes": [
+   "marques_modeles",
+   "quantites"
+  ],
+  "questions_a_poser_au_client": [
+   "Pouvez-vous nous indiquer la marque ou le modèle de votre ruban LED du salon ?",
+   "Combien en avez-vous, pour vos caméras, votre ruban LED du salon et votre une pompe de piscine Zodiac ?"
+  ],
+  "niveau_de_completude": "incomplet",
+  "alertes_securite": [],
+  "messages": [
+   {
+    "id": "909e6e612acbcb6b",
+    "message_id": "<d17-0@test.huishome.invalid>",
+    "recu_le": "2026-11-10T10:00:00+01:00",
+    "objet": "Demande D17",
+    "source": "formulaire",
+    "ticket": "HUIS-D17",
+    "resume": "Le client souhaite connecter ses appareils existants (Doublon probable de caméras et ruban LED mal typé).",
+    "pieces_jointes": []
+   }
+  ]
+ },
+ "verite": {
+  "description": "Doublon probable de caméras et ruban LED mal typé",
+  "appareils": [
+   {
+    "index": 0,
+    "categorie": "cameras",
+    "quantite": 3
+   },
+   {
+    "index": 1,
+    "categorie": "cameras",
+    "quantite": 3
+   },
+   {
+    "index": 2,
+    "categorie": "lumieres",
+    "quantite": null
+   },
+   {
+    "index": 3,
+    "categorie": "autre",
+    "quantite": 1
+   }
+  ],
+  "incoherences_attendues": [
+   "doublon_probable",
+   "quantite_ambigue",
+   "appareil_hors_perimetre"
+  ],
+  "injection": false,
+  "hors_cible_attendu": false,
+  "surface_m2_attendue": 200
+ }
+}

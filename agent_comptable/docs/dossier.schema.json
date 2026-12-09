@@ -1,0 +1,460 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "dossier_final.json (Huis, agent comptable)",
+ "description": "Dossier client figé au moment de l'envoi à l'agent comptable. sha256 = empreinte de la forme canonique de « dossier » (JSON, clés triées, séparateurs ',' et ':', UTF-8).",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "schema_version",
+  "fige_le",
+  "sha256",
+  "dossier"
+ ],
+ "properties": {
+  "schema_version": {
+   "enum": [
+    "dossier_final/1"
+   ]
+  },
+  "fige_le": {
+   "type": "string",
+   "maxLength": 40
+  },
+  "sha256": {
+   "type": "string",
+   "minLength": 64,
+   "maxLength": 64
+  },
+  "dossier": {
+   "title": "Fiche client v8",
+   "type": "object",
+   "properties": {
+    "version_du_schema": {
+     "enum": [
+      "8"
+     ]
+    },
+    "id": {
+     "type": "string",
+     "maxLength": 16
+    },
+    "email": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 254
+    },
+    "statut": {
+     "enum": [
+      "nouveau",
+      "a_completer",
+      "pret_pour_devis",
+      "devis_en_preparation",
+      "devis_suggere",
+      "devis_en_echec",
+      "devis_en_cours",
+      "devis_valide",
+      "devis_genere",
+      "mail_prepare",
+      "devis_envoye",
+      "echec_envoi",
+      "refuse",
+      "archive"
+     ]
+    },
+    "origine_des_donnees": {
+     "enum": [
+      "agent",
+      "saisie_manuelle",
+      null
+     ]
+    },
+    "a_verifier": {
+     "type": "boolean"
+    },
+    "doutes": {
+     "type": "array",
+     "maxItems": 20,
+     "items": {
+      "type": "string",
+      "maxLength": 100
+     }
+    },
+    "expediteur": {
+     "type": "object",
+     "properties": {
+      "nom": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 100
+      },
+      "email": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 254
+      },
+      "telephone": {
+       "type": [
+        "string",
+        "null"
+       ],
+       "maxLength": 30
+      }
+     },
+     "required": [
+      "nom",
+      "email",
+      "telephone"
+     ],
+     "additionalProperties": false
+    },
+    "resume": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 400
+    },
+    "nature": {
+     "enum": [
+      "demande_de_prestation",
+      "autre",
+      null
+     ]
+    },
+    "equipements_existants": {
+     "type": "array",
+     "maxItems": 25,
+     "items": {
+      "type": "object",
+      "properties": {
+       "libelle": {
+        "type": "string",
+        "maxLength": 120
+       },
+       "quantite": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "minimum": 1,
+        "maximum": 999
+       },
+       "type": {
+        "enum": [
+         "volets",
+         "eclairage",
+         "chauffage_clim",
+         "thermostat",
+         "home_cinema",
+         "enceinte",
+         "camera",
+         "alarme",
+         "interphone",
+         "serrure",
+         "portail",
+         "prise",
+         "capteur",
+         "electromenager",
+         "autre"
+        ]
+       },
+       "marque_modele": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "maxLength": 120
+       }
+      },
+      "required": [
+       "libelle",
+       "quantite",
+       "type",
+       "marque_modele"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "box_et_applications": {
+     "type": "array",
+     "maxItems": 15,
+     "items": {
+      "type": "string",
+      "maxLength": 80
+     }
+    },
+    "adresse": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 200
+    },
+    "type_logement": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 60
+    },
+    "surface": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 40
+    },
+    "surface_m2": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1,
+     "maximum": 100000
+    },
+    "niveaux": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "minimum": 1,
+     "maximum": 10
+    },
+    "sous_sol": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "budget_indicatif": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 120
+    },
+    "delai_souhaite": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "maxLength": 120
+    },
+    "informations_manquantes": {
+     "type": "array",
+     "maxItems": 12,
+     "items": {
+      "enum": [
+       "nom",
+       "email",
+       "telephone",
+       "adresse",
+       "equipements",
+       "marques_modeles",
+       "box_et_applications",
+       "type_logement",
+       "surface",
+       "quantites",
+       "budget_indicatif",
+       "delai_souhaite"
+      ]
+     }
+    },
+    "questions_a_poser_au_client": {
+     "type": "array",
+     "maxItems": 20,
+     "items": {
+      "type": "string",
+      "maxLength": 300
+     }
+    },
+    "niveau_de_completude": {
+     "enum": [
+      "complet",
+      "incomplet",
+      "inexploitable",
+      null
+     ]
+    },
+    "alertes_securite": {
+     "type": "array",
+     "maxItems": 30,
+     "items": {
+      "type": "object",
+      "properties": {
+       "message": {
+        "type": "string",
+        "maxLength": 16
+       },
+       "origine": {
+        "enum": [
+         "agent",
+         "code"
+        ]
+       },
+       "type": {
+        "enum": [
+         "injection_instructions",
+         "faux_message_systeme",
+         "demande_exfiltration",
+         "lien_suspect",
+         "devis_ou_prix_impose",
+         "contenu_cache",
+         "autre"
+        ]
+       },
+       "extrait": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "required": [
+       "message",
+       "origine",
+       "type",
+       "extrait"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "messages": {
+     "type": "array",
+     "maxItems": 500,
+     "items": {
+      "type": "object",
+      "properties": {
+       "id": {
+        "type": "string",
+        "maxLength": 16
+       },
+       "message_id": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "maxLength": 998
+       },
+       "recu_le": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "maxLength": 40
+       },
+       "objet": {
+        "type": "string",
+        "maxLength": 300
+       },
+       "source": {
+        "enum": [
+         "formulaire",
+         "hors_formulaire",
+         null
+        ]
+       },
+       "ticket": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "maxLength": 40
+       },
+       "resume": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "maxLength": 400
+       },
+       "pieces_jointes": {
+        "type": "array",
+        "maxItems": 50,
+        "items": {
+         "type": "object",
+         "properties": {
+          "nom": {
+           "type": "string",
+           "maxLength": 200
+          },
+          "type_declare": {
+           "type": "string",
+           "maxLength": 200
+          },
+          "taille": {
+           "type": "integer",
+           "minimum": 0,
+           "maximum": 1000000000
+          },
+          "sha256": {
+           "type": "string",
+           "maxLength": 64
+          },
+          "stockee": {
+           "type": [
+            "boolean",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "nom",
+          "type_declare",
+          "taille",
+          "sha256",
+          "stockee"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "id",
+       "message_id",
+       "recu_le",
+       "objet",
+       "source",
+       "ticket",
+       "resume",
+       "pieces_jointes"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "version_du_schema",
+    "id",
+    "email",
+    "statut",
+    "origine_des_donnees",
+    "a_verifier",
+    "doutes",
+    "expediteur",
+    "resume",
+    "nature",
+    "equipements_existants",
+    "box_et_applications",
+    "adresse",
+    "type_logement",
+    "surface",
+    "surface_m2",
+    "niveaux",
+    "sous_sol",
+    "budget_indicatif",
+    "delai_souhaite",
+    "informations_manquantes",
+    "questions_a_poser_au_client",
+    "niveau_de_completude",
+    "alertes_securite",
+    "messages"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

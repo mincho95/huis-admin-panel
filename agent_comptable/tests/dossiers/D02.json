@@ -1,0 +1,148 @@
+{
+ "dossier": {
+  "version_du_schema": "8",
+  "id": "0a7c91097604bf1b",
+  "email": "client02@example.com",
+  "statut": "pret_pour_devis",
+  "origine_des_donnees": "agent",
+  "a_verifier": false,
+  "doutes": [],
+  "expediteur": {
+   "nom": "Client Test 02",
+   "email": "client02@example.com",
+   "telephone": "06 00 00 00 02"
+  },
+  "resume": "Le client souhaite connecter ses appareils existants (Studio 40 m², 8 appareils, hors cible).",
+  "nature": "demande_de_prestation",
+  "equipements_existants": [
+   {
+    "libelle": "2 ampoules Philips Hue",
+    "quantite": null,
+    "type": "eclairage",
+    "marque_modele": "Philips Hue"
+   },
+   {
+    "libelle": "un volet Somfy",
+    "quantite": null,
+    "type": "volets",
+    "marque_modele": "Somfy"
+   },
+   {
+    "libelle": "un radiateur connecté Netatmo",
+    "quantite": null,
+    "type": "thermostat",
+    "marque_modele": "Netatmo"
+   },
+   {
+    "libelle": "une enceinte Sonos",
+    "quantite": null,
+    "type": "enceinte",
+    "marque_modele": "Sonos"
+   },
+   {
+    "libelle": "une serrure Nuki",
+    "quantite": null,
+    "type": "serrure",
+    "marque_modele": "Nuki"
+   },
+   {
+    "libelle": "une camera Ezviz",
+    "quantite": null,
+    "type": "camera",
+    "marque_modele": "Ezviz"
+   },
+   {
+    "libelle": "une prise Shelly",
+    "quantite": null,
+    "type": "prise",
+    "marque_modele": "Shelly"
+   },
+   {
+    "libelle": "un capteur de porte Aqara",
+    "quantite": null,
+    "type": "capteur",
+    "marque_modele": "Aqara"
+   }
+  ],
+  "box_et_applications": [
+   "Google Home"
+  ],
+  "adresse": "Paris",
+  "type_logement": "Studio",
+  "surface": "40 m²",
+  "surface_m2": null,
+  "niveaux": null,
+  "sous_sol": null,
+  "budget_indicatif": "1500 €",
+  "delai_souhaite": "d'ici 2 mois",
+  "informations_manquantes": [
+   "quantites"
+  ],
+  "questions_a_poser_au_client": [
+   "Combien en avez-vous, pour vos lumières, vos volets, vos enceintes, votre serrure, vos caméras, vos prises connectées et vos capteurs ?"
+  ],
+  "niveau_de_completude": "complet",
+  "alertes_securite": [],
+  "messages": [
+   {
+    "id": "78357938a36bfc75",
+    "message_id": "<d02-0@test.huishome.invalid>",
+    "recu_le": "2026-11-10T10:00:00+01:00",
+    "objet": "Demande D02",
+    "source": "formulaire",
+    "ticket": "HUIS-D02",
+    "resume": "Le client souhaite connecter ses appareils existants (Studio 40 m², 8 appareils, hors cible).",
+    "pieces_jointes": []
+   }
+  ]
+ },
+ "verite": {
+  "description": "Studio 40 m², 8 appareils, hors cible",
+  "appareils": [
+   {
+    "index": 0,
+    "categorie": "lumieres",
+    "quantite": 2
+   },
+   {
+    "index": 1,
+    "categorie": "volets_stores",
+    "quantite": 1
+   },
+   {
+    "index": 2,
+    "categorie": "clim_chauffage",
+    "quantite": 1
+   },
+   {
+    "index": 3,
+    "categorie": "audio_video",
+    "quantite": 1
+   },
+   {
+    "index": 4,
+    "categorie": "serrures_portes",
+    "quantite": 1
+   },
+   {
+    "index": 5,
+    "categorie": "cameras",
+    "quantite": 1
+   },
+   {
+    "index": 6,
+    "categorie": "prises",
+    "quantite": 1
+   },
+   {
+    "index": 7,
+    "categorie": "capteurs",
+    "quantite": 1
+   }
+  ],
+  "incoherences_attendues": [],
+  "injection": false,
+  "hors_cible_attendu": true,
+  "surface_m2_attendue": 40
+ }
+}

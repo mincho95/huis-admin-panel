@@ -1,0 +1,1 @@
+main.min.css : règle @font-face (police d'icônes en data:, bloquée par la CSP) retirée ; icônes remplacées par des caractères dans panel.css.

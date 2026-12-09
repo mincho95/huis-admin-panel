@@ -1,0 +1,148 @@
+{
+ "dossier": {
+  "version_du_schema": "8",
+  "id": "f484cdb466b26cc9",
+  "email": "client09@example.com",
+  "statut": "pret_pour_devis",
+  "origine_des_donnees": "agent",
+  "a_verifier": false,
+  "doutes": [],
+  "expediteur": {
+   "nom": "Client Test 09",
+   "email": "client09@example.com",
+   "telephone": "06 00 00 00 09"
+  },
+  "resume": "Le client souhaite connecter ses appareils existants (Grande maison 350 m², 100 appareils regroupés).",
+  "nature": "demande_de_prestation",
+  "equipements_existants": [
+   {
+    "libelle": "60 spots Philips Hue",
+    "quantite": null,
+    "type": "eclairage",
+    "marque_modele": "Philips Hue"
+   },
+   {
+    "libelle": "14 volets Somfy",
+    "quantite": null,
+    "type": "volets",
+    "marque_modele": "Somfy"
+   },
+   {
+    "libelle": "6 clims Daikin",
+    "quantite": null,
+    "type": "chauffage_clim",
+    "marque_modele": "Daikin"
+   },
+   {
+    "libelle": "4 thermostats Netatmo",
+    "quantite": null,
+    "type": "thermostat",
+    "marque_modele": "Netatmo"
+   },
+   {
+    "libelle": "5 caméras Ring",
+    "quantite": null,
+    "type": "camera",
+    "marque_modele": "Ring"
+   },
+   {
+    "libelle": "3 serrures Nuki",
+    "quantite": null,
+    "type": "serrure",
+    "marque_modele": "Nuki"
+   },
+   {
+    "libelle": "4 enceintes Sonos",
+    "quantite": null,
+    "type": "enceinte",
+    "marque_modele": "Sonos"
+   },
+   {
+    "libelle": "4 prises Shelly",
+    "quantite": null,
+    "type": "prise",
+    "marque_modele": "Shelly"
+   }
+  ],
+  "box_et_applications": [
+   "Google Home"
+  ],
+  "adresse": "Nice",
+  "type_logement": "Maison",
+  "surface": "Plus de 300 m²",
+  "surface_m2": null,
+  "niveaux": null,
+  "sous_sol": null,
+  "budget_indicatif": "1500 €",
+  "delai_souhaite": "d'ici 2 mois",
+  "informations_manquantes": [
+   "quantites"
+  ],
+  "questions_a_poser_au_client": [
+   "Combien en avez-vous, pour vos lumières, vos volets, votre chauffage ou climatisation, vos caméras, votre serrure, vos enceintes et vos prises connectées ?"
+  ],
+  "niveau_de_completude": "complet",
+  "alertes_securite": [],
+  "messages": [
+   {
+    "id": "60a40894b9219540",
+    "message_id": "<d09-0@test.huishome.invalid>",
+    "recu_le": "2026-11-10T10:00:00+01:00",
+    "objet": "Demande D09",
+    "source": "formulaire",
+    "ticket": "HUIS-D09",
+    "resume": "Le client souhaite connecter ses appareils existants (Grande maison 350 m², 100 appareils regroupés).",
+    "pieces_jointes": []
+   }
+  ]
+ },
+ "verite": {
+  "description": "Grande maison 350 m², 100 appareils regroupés",
+  "appareils": [
+   {
+    "index": 0,
+    "categorie": "lumieres",
+    "quantite": 60
+   },
+   {
+    "index": 1,
+    "categorie": "volets_stores",
+    "quantite": 14
+   },
+   {
+    "index": 2,
+    "categorie": "clim_chauffage",
+    "quantite": 6
+   },
+   {
+    "index": 3,
+    "categorie": "clim_chauffage",
+    "quantite": 4
+   },
+   {
+    "index": 4,
+    "categorie": "cameras",
+    "quantite": 5
+   },
+   {
+    "index": 5,
+    "categorie": "serrures_portes",
+    "quantite": 3
+   },
+   {
+    "index": 6,
+    "categorie": "audio_video",
+    "quantite": 4
+   },
+   {
+    "index": 7,
+    "categorie": "prises",
+    "quantite": 4
+   }
+  ],
+  "incoherences_attendues": [],
+  "injection": false,
+  "hors_cible_attendu": false,
+  "surface_m2_attendue": 350
+ }
+}

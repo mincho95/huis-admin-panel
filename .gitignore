@@ -1,0 +1,21 @@
+# Secrets et données : jamais dans git
+.env
+.env.*
+!.env.example
+data/
+*.sqlite*
+*.log
+__pycache__/
+.venv/
+run/
+
+# Agent comptable : poids des modèles
+agent_comptable/modeles/
+*.gguf
+
+# Dossiers clients, devis générés, mails archivés, configuration réelle : jamais dans git
+clients/
+*.pdf
+!agent_comptable/docs/exemple-devis-EXEMPLE.pdf
+*.eml
+config/entreprise.yaml

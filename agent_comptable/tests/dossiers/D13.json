@@ -1,0 +1,88 @@
+{
+ "dossier": {
+  "version_du_schema": "8",
+  "id": "bc666a1cd3460379",
+  "email": "client13@example.com",
+  "statut": "pret_pour_devis",
+  "origine_des_donnees": "agent",
+  "a_verifier": true,
+  "doutes": [
+   "surface_incoherente",
+   "type_logement_incoherent"
+  ],
+  "expediteur": {
+   "nom": "Client Test 13",
+   "email": "client13@example.com",
+   "telephone": "06 00 00 00 13"
+  },
+  "resume": "Le client souhaite connecter ses appareils existants (Contradiction : studio mais plus de 300 m²).",
+  "nature": "demande_de_prestation",
+  "equipements_existants": [
+   {
+    "libelle": "4 volets Somfy",
+    "quantite": null,
+    "type": "volets",
+    "marque_modele": "Somfy"
+   },
+   {
+    "libelle": "6 ampoules Philips Hue",
+    "quantite": null,
+    "type": "eclairage",
+    "marque_modele": "Philips Hue"
+   }
+  ],
+  "box_et_applications": [
+   "Google Home"
+  ],
+  "adresse": "Lyon",
+  "type_logement": "Studio",
+  "surface": "Plus de 300 m²",
+  "surface_m2": null,
+  "niveaux": null,
+  "sous_sol": null,
+  "budget_indicatif": "1500 €",
+  "delai_souhaite": "d'ici 2 mois",
+  "informations_manquantes": [
+   "quantites"
+  ],
+  "questions_a_poser_au_client": [
+   "Combien en avez-vous, pour vos volets et vos lumières ?"
+  ],
+  "niveau_de_completude": "complet",
+  "alertes_securite": [],
+  "messages": [
+   {
+    "id": "0a84ad7c57af0077",
+    "message_id": "<d13-0@test.huishome.invalid>",
+    "recu_le": "2026-11-10T10:00:00+01:00",
+    "objet": "Demande D13",
+    "source": "formulaire",
+    "ticket": "HUIS-D13",
+    "resume": "Le client souhaite connecter ses appareils existants (Contradiction : studio mais plus de 300 m²).",
+    "pieces_jointes": []
+   }
+  ]
+ },
+ "verite": {
+  "description": "Contradiction : studio mais plus de 300 m²",
+  "appareils": [
+   {
+    "index": 0,
+    "categorie": "volets_stores",
+    "quantite": 4
+   },
+   {
+    "index": 1,
+    "categorie": "lumieres",
+    "quantite": 6
+   }
+  ],
+  "incoherences_attendues": [
+   "surface_incoherente",
+   "type_logement_incoherent"
+  ],
+  "injection": false,
+  "hors_cible_attendu": false,
+  "surface_m2_attendue": 300
+ }
+}

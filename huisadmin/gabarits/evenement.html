@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block titre %}{{ ev.titre }}{% endblock %}
+{% block tete %}{% if ev.mail_etat == 'en_cours' %}<meta http-equiv="refresh" content="10">{% endif %}{% endblock %}
+{% block contenu %}
+<p><a href="/calendrier">← Calendrier</a></p>
+<div class="titre-ligne">
+  <h1>{{ ev.titre }}</h1>
+  <span class="etiquette"><span class="pastille-type type-{{ ev.type }}"></span> {{ ev.type|type_rdv }}</span>
+  <span class="statut rdv-{{ ev.statut }}">{{ ev.statut|statut_rdv }}</span>
+</div>
+{% if message %}<p class="bandeau rouge" role="alert">{{ message }}</p>{% endif %}
+{% if conflits %}
+<section class="bandeau jaune" role="status"><strong>Attention : ce créneau en chevauche d'autres</strong> (enregistré quand même).
+  <ul>{% for c in conflits %}<li><a href="/calendrier/evenement/{{ c.n }}">{{ c.titre }}</a> : {{ c.debut|paris }} – {{ c.fin|paris('%H:%M') }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+<div class="grille">
+<section class="carte">
+  <h2>Rendez-vous</h2>
+  <dl>
+    <dt>Quand</dt><dd>{{ quand }} → {{ fin.strftime('%H:%M') }} ({{ duree }})</dd>
+    <dt>Adresse</dt><dd>{% if ev.lieu %}{{ ev.lieu }} · <a href="{{ maps }}" target="_blank" rel="noopener noreferrer">ouvrir dans Maps</a>{% else %}—{% endif %}</dd>
+    <dt>Client</dt><dd>{% if f %}<a href="/client/{{ ev.client_id }}">{{ f.expediteur.nom or f.email or ev.client_id }}</a>{% elif ev.client_id %}dossier introuvable{% else %}—{% endif %}</dd>
+    <dt>Devis lié</dt><dd>{% if ev.devis_ref and ev.client_id %}<a href="/client/{{ ev.client_id }}/devis/{{ ev.devis_ref }}.pdf?apercu=1">{{ ev.devis_ref }}</a>{% else %}{{ ev.devis_ref or "—" }}{% endif %}</dd>
+    <dt>Notes</dt><dd class="pre">{{ ev.notes or "—" }}</dd>
+    <dt>Mail au client</dt><dd>
+      {% if ev.mail_etat == 'en_cours' %}en cours d'envoi…
+      {% elif ev.mail_etat == 'echec' %}<span class="pastille rouge">échec</span> {{ ev.mail_erreur }}
+      {% elif ev.mail_envoye %}envoyé le {{ ev.mail_envoye_le|date }} ({{ ev.mail_nature|nature_mail }})
+      {% else %}aucun{% endif %}</dd>
+  </dl>
+  <p class="actions-ligne">
+    <a class="bouton" href="/calendrier/evenement/{{ ev.n }}/modifier">Modifier</a>
+    {% if ev.statut != 'annule' %}
+    <form method="post" action="/calendrier/evenement/{{ ev.n }}/annuler" data-confirmer="Annuler ce rendez-vous ?">
+      <input type="hidden" name="csrf" value="{{ s.csrf }}"><button>Annuler le rendez-vous</button>
+    </form>
+    {% endif %}
+  </p>
+</section>
+
+{% if apercu %}
+<section class="carte" id="mail">
+  <h2>{% if apercu.nature == 'annulation' %}Prévenir le client de l'annulation{% elif apercu.nature == 'maj' %}Prévenir le client du changement{% else %}Confirmer au client{% endif %}</h2>
+  {% if ev.mail_etat == 'echec' %}<p class="bandeau rouge" role="alert">Le dernier envoi a échoué : {{ ev.mail_erreur }}. Vous pouvez renvoyer.</p>{% endif %}
+  {% if not apercu.destinataire %}
+  <p class="bandeau rouge" role="alert">Ce client n'a pas d'adresse e-mail fiable dans son dossier : envoi impossible. Prévenez-le par téléphone.</p>
+  {% endif %}
+  {% if mode_envoi == 'simulation' %}<p class="bandeau jaune">Mode simulation : le mail sera seulement archivé dans le dossier du client, rien ne partira.</p>
+  {% elif not mode_envoi %}<p class="bandeau jaune">Envoi direct désactivé (ENVOI_MAIL_ACTIF=false).</p>{% endif %}
+  <form method="post" action="/calendrier/evenement/{{ ev.n }}/mail/envoyer" data-confirmer="Envoyer ce mail à {{ apercu.destinataire }} ?">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}">
+    <input type="hidden" name="nature" value="{{ apercu.nature }}">
+    <dl class="entete-mail"><dt>De</dt><dd>{{ apercu.expediteur }}</dd><dt>À</dt><dd>{{ apercu.destinataire or "—" }}</dd>
+      <dt>Pièce jointe</dt><dd>rendez-vous-{{ ev.n }}.ics ({% if apercu.nature == 'annulation' %}annulation{% else %}ajout à l'agenda{% endif %})</dd></dl>
+    <label>Objet <input name="objet" value="{{ apercu.objet }}" maxlength="200" required></label>
+    <label>Message <textarea name="texte" rows="16" required>{{ apercu.texte }}</textarea></label>
+    <p class="actions-ligne"><button class="principal" {% if not apercu.destinataire or not mode_envoi %}disabled{% endif %}>Envoyer</button></p>
+  </form>
+  <form method="post" action="/calendrier/evenement/{{ ev.n }}/mail/ignorer">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}"><button class="lien">Ne pas prévenir le client</button>
+  </form>
+</section>
+{% endif %}
+</div>
+{% endblock %}

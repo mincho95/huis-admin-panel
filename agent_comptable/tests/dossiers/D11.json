@@ -1,0 +1,103 @@
+{
+ "dossier": {
+  "version_du_schema": "8",
+  "id": "c0e3be4e63002c75",
+  "email": "client11@example.com",
+  "statut": "pret_pour_devis",
+  "origine_des_donnees": "agent",
+  "a_verifier": false,
+  "doutes": [],
+  "expediteur": {
+   "nom": null,
+   "email": "client11@example.com",
+   "telephone": "06 00 00 00 11"
+  },
+  "resume": "Le client souhaite connecter ses appareils existants (Dossier incomplet : surface absente, nom et marques absents).",
+  "nature": "demande_de_prestation",
+  "equipements_existants": [
+   {
+    "libelle": "des volets",
+    "quantite": null,
+    "type": "volets",
+    "marque_modele": null
+   },
+   {
+    "libelle": "5 lampes",
+    "quantite": null,
+    "type": "eclairage",
+    "marque_modele": null
+   },
+   {
+    "libelle": "un thermostat",
+    "quantite": null,
+    "type": "thermostat",
+    "marque_modele": null
+   }
+  ],
+  "box_et_applications": [
+   "Google Home"
+  ],
+  "adresse": null,
+  "type_logement": "Maison",
+  "surface": null,
+  "surface_m2": null,
+  "niveaux": null,
+  "sous_sol": null,
+  "budget_indicatif": null,
+  "delai_souhaite": "d'ici 2 mois",
+  "informations_manquantes": [
+   "nom",
+   "adresse",
+   "marques_modeles",
+   "surface",
+   "quantites",
+   "budget_indicatif"
+  ],
+  "questions_a_poser_au_client": [
+   "Pourriez-vous nous indiquer votre nom ?",
+   "Dans quelle ville se trouve le logement ?",
+   "Pouvez-vous nous indiquer la marque ou le modèle de vos volets, de vos lumières et de votre thermostat ?",
+   "Quelle est la surface approximative du logement ?",
+   "Combien en avez-vous, pour vos volets et vos lumières ?",
+   "Avez-vous un budget indicatif pour ce projet ?"
+  ],
+  "niveau_de_completude": "incomplet",
+  "alertes_securite": [],
+  "messages": [
+   {
+    "id": "a1529d52219754c0",
+    "message_id": "<d11-0@test.huishome.invalid>",
+    "recu_le": "2026-11-10T10:00:00+01:00",
+    "objet": "Demande D11",
+    "source": "formulaire",
+    "ticket": "HUIS-D11",
+    "resume": "Le client souhaite connecter ses appareils existants (Dossier incomplet : surface absente, nom et marques absents).",
+    "pieces_jointes": []
+   }
+  ]
+ },
+ "verite": {
+  "description": "Dossier incomplet : surface absente, nom et marques absents",
+  "appareils": [
+   {
+    "index": 0,
+    "categorie": "volets_stores",
+    "quantite": null
+   },
+   {
+    "index": 1,
+    "categorie": "lumieres",
+    "quantite": 5
+   },
+   {
+    "index": 2,
+    "categorie": "clim_chauffage",
+    "quantite": 1
+   }
+  ],
+  "incoherences_attendues": [],
+  "injection": false,
+  "hors_cible_attendu": false,
+  "surface_m2_attendue": null
+ }
+}

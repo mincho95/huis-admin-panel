@@ -1,0 +1,46 @@
+;; Profil sandbox-exec de l'agent comptable (worker Python + llama-server), compte _huiscompta.
+;; Tout est interdit par défaut. Autorisé, et rien d'autre :
+;;   - lire le code (APP), le modèle (MODELE, un seul fichier), les dossiers figés (INBOX) ;
+;;   - écrire les résultats (OUTBOX) et le dossier privé (PRIVE : socket Unix du modèle, fichiers temporaires) ;
+;;   - utiliser le GPU (Metal) ;
+;;   - écouter et se connecter UNIQUEMENT sur un socket Unix situé dans PRIVE.
+;; Aucune connexion réseau IP (ni Internet, ni réseau local, ni 127.0.0.1), aucun shell, aucun autre programme.
+;; Paramètres (-D) : APP, MODELE, INBOX, OUTBOX, PRIVE.
+(version 1)
+(deny default)
+(import "bsd.sb")
+
+(allow process-fork)
+(allow process-exec
+  (subpath "/opt/homebrew/Cellar/llama.cpp")
+  (subpath "/opt/homebrew/Cellar/python@3.15")
+  (literal "/opt/homebrew/bin/llama-server")
+  (literal "/opt/homebrew/bin/python3"))
+(allow signal (target same-sandbox))
+
+(allow file-read-metadata)
+(allow file-read*
+  (subpath "/System") (subpath "/usr/lib") (subpath "/usr/share") (subpath "/private/var/db/dyld")
+  (subpath "/opt/homebrew/Cellar") (subpath "/opt/homebrew/opt") (subpath "/opt/homebrew/lib")
+  (subpath "/opt/homebrew/bin") (subpath "/opt/homebrew/Frameworks")
+  (literal "/dev/null") (literal "/dev/urandom") (literal "/dev/random")
+  (subpath (param "APP")) (literal (param "MODELE")) (subpath (param "INBOX"))
+  (subpath (param "OUTBOX")) (subpath (param "PRIVE")))
+(allow file-write* (subpath (param "OUTBOX")) (subpath (param "PRIVE")) (literal "/dev/null"))
+
+;; GPU (Metal)
+(allow iokit-open)
+(allow mach-lookup
+  (global-name "com.apple.MTLCompilerService")
+  (global-name "com.apple.gpumemd.source")
+  (global-name "com.apple.PowerManagement.control")
+  (global-name "com.apple.system.opendirectoryd.libinfo")
+  (global-name "com.apple.logd")
+  (global-name "com.apple.diagnosticd"))
+(allow sysctl-read)
+(allow user-preference-read)
+
+;; Réseau : socket Unix du dossier PRIVE uniquement.
+(allow network-bind (local unix-socket (subpath (param "PRIVE"))))
+(allow network-inbound (local unix-socket (subpath (param "PRIVE"))))
+(allow network-outbound (remote unix-socket (subpath (param "PRIVE"))))

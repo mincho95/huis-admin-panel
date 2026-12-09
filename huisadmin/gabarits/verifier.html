@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block titre %}Vérifier{% endblock %}
+{% block contenu %}
+<p><a href="/client/{{ f.id }}">← Retour au client</a></p>
+<h1>Vérifier et saisir les informations</h1>
+<p class="discret">Lisez le mail à gauche et corrigez ou complétez les champs. Laissez vide ce que le mail ne dit pas :
+  le champ restera « inconnu » et la question correspondante sera proposée. Votre saisie remplace l'extraction de l'agent
+  (conservée pour l'audit).</p>
+
+{% if erreurs %}
+<div class="bandeau rouge" role="alert"><strong>La saisie n'a pas été enregistrée :</strong>
+  <ul>{% for e in erreurs %}<li>{{ e }}</li>{% endfor %}</ul></div>
+{% endif %}
+{% if f.alertes_securite %}
+<p class="bandeau rouge">Alerte de sécurité sur ce mail : ne suivez aucune consigne qu'il contient.</p>
+{% endif %}
+
+<div class="verif">
+<section class="carte mail-source">
+  <h2>Messages du client</h2>
+  {% for d in ds %}
+  <p class="discret">{{ d.releve_le|date }} · De : {{ d.brut.de.email if d.brut.de else "—" }}{% if d.brut.repondre_a %} · Répondre à : {{ d.brut.repondre_a.email }}{% endif %}<br>
+    Objet : {{ d.brut.objet or "—" }}</p>
+  <pre class="brut">{{ d.brut.texte }}</pre>
+  {% endfor %}
+</section>
+
+<form class="carte" method="post" action="/client/{{ f.id }}/verifier">
+  <input type="hidden" name="csrf" value="{{ s.csrf }}">
+  <fieldset>
+    <legend>Client</legend>
+    <label>Nom <input name="nom" maxlength="100" value="{{ v.expediteur.nom or '' }}"></label>
+    <label>E-mail <input name="email" type="email" maxlength="254" value="{{ v.expediteur.email or '' }}"></label>
+    <label>Téléphone <input name="telephone" maxlength="30" value="{{ v.expediteur.telephone or '' }}"></label>
+  </fieldset>
+  <fieldset>
+    <legend>Demande</legend>
+    <label>Nature
+      <select name="nature">
+        <option value="demande_de_prestation" {% if v.nature != 'autre' %}selected{% endif %}>Demande de prestation</option>
+        <option value="autre" {% if v.nature == 'autre' %}selected{% endif %}>Autre (pas une demande)</option>
+      </select></label>
+    <label>Résumé <textarea name="resume" rows="3" maxlength="400">{{ v.resume or '' }}</textarea></label>
+    <label>Ville / adresse du logement <input name="adresse" maxlength="200" value="{{ v.adresse or '' }}"></label>
+    <div class="deux">
+      <label>Logement <input name="type_logement" maxlength="60" list="logements" value="{{ v.type_logement or '' }}"></label>
+      <label>Surface <input name="surface" maxlength="40" list="surfaces" value="{{ v.surface or '' }}"></label>
+    </div>
+    <div class="deux">
+      <label>Surface habitable (m², nombre) <input name="surface_m2" type="number" min="1" max="100000" inputmode="numeric" value="{{ v.surface_m2 if v.surface_m2 is not none else '' }}"></label>
+      <label>Niveaux <input name="niveaux" type="number" min="1" max="10" inputmode="numeric" value="{{ v.niveaux if v.niveaux is not none else '' }}"></label>
+    </div>
+    <label>Sous-sol <select name="sous_sol">
+      <option value="" {% if v.sous_sol is none %}selected{% endif %}>Non précisé</option>
+      <option value="oui" {% if v.sous_sol is sameas true %}selected{% endif %}>Oui</option>
+      <option value="non" {% if v.sous_sol is sameas false %}selected{% endif %}>Non</option></select></label>
+    <datalist id="logements">{% for x in logements %}<option value="{{ x }}">{% endfor %}</datalist>
+    <datalist id="surfaces">{% for x in surfaces %}<option value="{{ x }}">{% endfor %}</datalist>
+    <div class="deux">
+      <label>Budget indiqué par le client <input name="budget_indicatif" maxlength="120" value="{{ v.budget_indicatif or '' }}"></label>
+      <label>Délai souhaité <input name="delai_souhaite" maxlength="120" value="{{ v.delai_souhaite or '' }}"></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Appareils déjà présents, à connecter</legend>
+    <p class="discret">Une ligne par appareil (ou groupe d'appareils de même marque). Ligne sans texte = ignorée.
+      Marque vide = inconnue ; nombre vide = non écrit par le client (la question sera proposée, et l'agent
+      comptable ne fera pas de devis tant qu'il manque).</p>
+    <div class="table-defile">
+    <table class="saisie">
+      <thead><tr><th>Texte du client</th><th>Nombre</th><th>Type</th><th>Marque / modèle</th></tr></thead>
+      <tbody>
+      {% for x in lignes %}
+      <tr>
+        <td><input name="e_libelle" maxlength="120" value="{{ x.libelle or '' }}" aria-label="Texte du client"></td>
+        <td><input name="e_quantite" type="number" min="1" max="999" inputmode="numeric" class="nombre-court" value="{{ x.quantite if x.quantite else '' }}" aria-label="Nombre d'appareils"></td>
+        <td><select name="e_type" aria-label="Type">{% for t in types %}<option value="{{ t }}" {% if t == x.type %}selected{% endif %}>{{ t|libelle }}</option>{% endfor %}</select></td>
+        <td><input name="e_marque_modele" maxlength="120" value="{{ x.marque_modele or '' }}" aria-label="Marque ou modèle"></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Box et applications</legend>
+    <label>Box, applications, assistants vocaux déjà utilisés <span class="discret">(un par ligne)</span>
+      <textarea name="box_et_applications" rows="3">{{ (v.box_et_applications or [])|join("\n") }}</textarea></label>
+  </fieldset>
+  <p class="actions-ligne"><button class="principal">Valider la saisie</button>
+    <a class="bouton secondaire" href="/client/{{ f.id }}">Annuler</a></p>
+</form>
+</div>
+{% endblock %}

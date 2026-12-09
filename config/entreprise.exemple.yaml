@@ -1,0 +1,30 @@
+# Identité légale et conditions du devis PDF. EXEMPLE À CHAMPS FICTIFS.
+# Copier en config/entreprise.yaml (hors dépôt, dans .gitignore ; en production : chemin HUIS_ENTREPRISE),
+# puis remplacer chaque valeur fictive. Format JSON, commentaires « # » en début de ligne seulement
+# (comme la grille tarifaire : lu par la bibliothèque standard).
+# Un champ OBLIGATOIRE vide fait échouer la génération du PDF avec un message clair. Un champ facultatif vide
+# fait disparaître sa ligne. Les conditions absentes reprennent les textes par défaut de huisadmin/devis_pdf.py.
+{
+  "nom_commercial": "Huis",
+# OBLIGATOIRE : prénom et nom de l'entrepreneur, suivis de « EI » (ou « Entrepreneur individuel »)
+  "nom": "Camille EXEMPLE EI",
+# OBLIGATOIRE : adresse professionnelle (une ligne par élément)
+  "adresse": ["1 rue de l'Exemple", "00000 Exempleville"],
+# OBLIGATOIRE : 14 chiffres (les espaces sont acceptés)
+  "siret": "000 000 000 00000",
+  "email": "contact@exemple.fr",
+  "telephone": "",
+  "site": "exemple.fr",
+# OBLIGATOIRE : mention de TVA (franchise en base). Texte officiel depuis le 01/09/2026 (service-public F23208) ;
+# l'ancienne mention « art. 293 B du code général des impôts » est tolérée jusqu'au 31/12/2027.
+  "mention_tva": "TVA non applicable, art. L. 223 et s. du code des impositions sur les biens et services (CIBS)",
+# OBLIGATOIRE (vente à des particuliers) : médiateur de la consommation référencé, nom et coordonnées
+  "mediateur": {"nom": "Médiateur EXEMPLE", "coordonnees": "www.mediateur-exemple.invalid, 1 rue Fictive, 00000 Exempleville"},
+# Facultatif : assurance professionnelle (assureur, n° de contrat, couverture géographique)
+  "assurance": "",
+# Durée de validité du devis, en jours
+  "validite_jours": 30,
+# Facultatif : remplace un texte par défaut (clés : perimetre, calendrier, paiement, exclusions, limites,
+# garanties, abonnement_couvre). Listes = une puce par élément.
+  "conditions": {}
+}

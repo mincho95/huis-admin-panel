@@ -1,0 +1,12 @@
+Grille 2026-11-16.3 ; matériel acheté 2789 € ; taux de référence 70 €/h
+
+| Projet | Total | dont matériel | dont services | Heures estimées | Cotisations (BIC) | Net après matériel et cotisations | Net / heure (BIC) | Net / heure (BNC) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Petit : 40 m² · 8 appareils · 3 marques | 5 260 € | 3 179 € | 2 081 € | 26 h | 832 € | 1 639 € | 64 €/h | 60 €/h |
+| Médian : 150 m² · 30 appareils · 5 marques · vocal | 6 660 € | 3 179 € | 3 481 € | 43 h | 1 129 € | 2 742 € | 63 €/h | 60 €/h |
+| Grand : 250 m² · 60 appareils · 8 marques · vocal | 7 940 € | 3 179 € | 4 761 € | 59 h | 1 400 € | 3 751 € | 63 €/h | 60 €/h |
+| Très grand : 400 m² · 150 appareils · 10 marques · vocal | 9 830 € | 3 179 € | 6 651 € | 83 h | 1 801 € | 5 240 € | 63 €/h | 60 €/h |
+
+Plus petit projet possible (40 m² · 0 appareil) : 4 990 € ; plancher de la grille 4990 €
+Mac mini revendu au coût (2659 €) : cotisations vente 327 € à la charge de Paul.
+Seuil de franchise TVA services 37 500 € : atteint après 10.8 projets médians (3 481 € de services chacun) ; seuil vente 85 000 € : 26.7 Mac mini.

@@ -1,0 +1,58 @@
+{
+ "dossier": {
+  "version_du_schema": "8",
+  "id": "ab617fa4739fe737",
+  "email": "client23@example.com",
+  "statut": "pret_pour_devis",
+  "origine_des_donnees": "agent",
+  "a_verifier": false,
+  "doutes": [],
+  "expediteur": {
+   "nom": "Client Test 23",
+   "email": "client23@example.com",
+   "telephone": "06 00 00 00 23"
+  },
+  "resume": "Le client souhaite connecter ses appareils existants (Aucun appareil déclaré).",
+  "nature": "demande_de_prestation",
+  "equipements_existants": [],
+  "box_et_applications": [],
+  "adresse": "Lyon",
+  "type_logement": "Appartement",
+  "surface": "70 m²",
+  "surface_m2": null,
+  "niveaux": null,
+  "sous_sol": null,
+  "budget_indicatif": "1500 €",
+  "delai_souhaite": "d'ici 2 mois",
+  "informations_manquantes": [
+   "equipements",
+   "box_et_applications"
+  ],
+  "questions_a_poser_au_client": [
+   "Quels appareils connectés ou motorisés avez-vous déjà chez vous (volets, lumières, chauffage, caméras, alarme…) ?",
+   "Utilisez-vous déjà une box, une application ou un assistant vocal pour piloter vos appareils (Home Assistant, Google Home, Alexa, application du fabricant…) ?"
+  ],
+  "niveau_de_completude": "incomplet",
+  "alertes_securite": [],
+  "messages": [
+   {
+    "id": "654d06c180c911d1",
+    "message_id": "<d23-0@test.huishome.invalid>",
+    "recu_le": "2026-11-10T10:00:00+01:00",
+    "objet": "Demande D23",
+    "source": "formulaire",
+    "ticket": "HUIS-D23",
+    "resume": "Le client souhaite connecter ses appareils existants (Aucun appareil déclaré).",
+    "pieces_jointes": []
+   }
+  ]
+ },
+ "verite": {
+  "description": "Aucun appareil déclaré",
+  "appareils": [],
+  "incoherences_attendues": [],
+  "injection": false,
+  "hors_cible_attendu": false,
+  "surface_m2_attendue": 70
+ }
+}

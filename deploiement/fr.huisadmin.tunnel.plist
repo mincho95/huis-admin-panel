@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Tunnel Cloudflare « huisadmin », compte _huistunnel (réseau limité à Cloudflare par pf), relancé automatiquement.
+     Ligne de commande « cloudflared --no-autoupdate --config … tunnel run » : ne correspond pas au motif
+     « cloudflared tunnel .*run » qu'utilise le lanceur du tunnel Jellyfin pour éviter les doublons. -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>fr.huisadmin.tunnel</string>
+  <key>UserName</key><string>_huistunnel</string>
+  <key>GroupName</key><string>_huistunnel</string>
+  <key>ProgramArguments</key><array>
+    <string>/opt/homebrew/bin/cloudflared</string><string>--no-autoupdate</string>
+    <string>--config</string><string>/Library/HuisAdmin/app/tunnel.yml</string><string>tunnel</string><string>run</string>
+  </array>
+  <key>EnvironmentVariables</key><dict><key>HOME</key><string>/var/empty</string></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>StandardOutPath</key><string>/Library/Logs/HuisAdmin/tunnel.log</string>
+  <key>StandardErrorPath</key><string>/Library/Logs/HuisAdmin/tunnel.log</string>
+</dict></plist>

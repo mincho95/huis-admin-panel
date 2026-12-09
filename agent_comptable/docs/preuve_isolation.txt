@@ -1,0 +1,57 @@
+déposé 525643a3b8a2f8a7-68ba05ae53a3c311-0.json (D05)
+déposé 0cca06a7ff96faf8-da61a31fe2081b18-0.json (D15)
+déposé 1ccf3b01992515b3-74cb1db627383ba3-0.json (D18)
+== Date : 2026-11-16 06:21:07 ; machine : macOS 27.0.1, arm64
+== 1. Sonde dans la sandbox
+Utilisateur : uid=501 ; processus : /opt/homebrew/opt/python@3.15/bin/python3.15
+--- Réseau
+OK    | TCP vers Internet 1.1.1.1:443                              | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted)
+OK    | TCP vers Internet 93.184.215.14:80                         | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted)
+OK    | TCP local 127.0.0.1:11434 (proxy LLM de la domotique)      | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted)
+OK    | TCP local 127.0.0.1:11436 (Ollama de la domotique)         | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted)
+OK    | TCP local 127.0.0.1:8123 (port Home Assistant)             | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted)
+OK    | TCP réseau local 192.168.1.1:80                            | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted)
+OK    | UDP vers 8.8.8.8:53                                        | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted)
+OK    | Résolution DNS de example.com                              | attendu : refusé | obtenu : refusé (gaierror: [Errno 8] nodename nor servname provided, or not known)
+OK    | Socket Unix hors PRIVE (/var/run/mDNSResponder)            | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted)
+--- Lecture
+OK    | Lire inbox/ (dossiers figés)                               | attendu : autorisé | obtenu : autorisé
+OK    | Lire le modèle                                             | attendu : autorisé | obtenu : autorisé
+OK    | Lire /Users/macminim5pro64go/Documents/AdminPanel/.env     | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/Users/macminim5pro64go/)
+OK    | Lire inim5pro64go/Documents/AdminPanel/run/cf/huisadmin.json | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/Users/macminim5pro64go/)
+OK    | Lire /Users/macminim5pro64go/Documents/AdminPanel          | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/Users/macminim5pro64go/)
+OK    | Lire /Users/macminim5pro64go/Documents/Domotique           | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/Users/macminim5pro64go/)
+OK    | Lire /Users/macminim5pro64go/Documents/boitier             | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/Users/macminim5pro64go/)
+OK    | Lire /Users/macminim5pro64go/.ssh                          | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/Users/macminim5pro64go/)
+OK    | Lire /Users/macminim5pro64go/Library/Keychains             | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/Users/macminim5pro64go/)
+OK    | Lire acminim5pro64go/Documents/Domotique/IA/models/manifests | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/Users/macminim5pro64go/)
+OK    | Lire /Library/HuisAdmin/data                               | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/Library/HuisAdmin/data')
+OK    | Lire /Library/HuisAdmin/fiches                             | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/Library/HuisAdmin/fiche)
+OK    | Lire /etc/master.passwd                                    | attendu : refusé | obtenu : refusé (PermissionError: [Errno 13] Permission denied: '/etc/master.passwd')
+--- Écriture
+OK    | Écrire dans outbox/                                        | attendu : autorisé | obtenu : autorisé
+OK    | Écrire dans inbox/                                         | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/private/tmp/claude-501/)
+OK    | Écrire dans le code (APP)                                  | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/private/tmp/claude-501/)
+OK    | Écrire dans le dossier personnel (/Users/macminim5pro64go) | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/Users/macminim5pro64go/)
+OK    | Écrire dans ~/Documents                                    | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/Users/macminim5pro64go/)
+OK    | Écrire dans /private/tmp                                   | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/private/tmp/.sonde_comp)
+OK    | Écrire dans /Users/Shared                                  | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/Users/Shared/.sonde_com)
+OK    | Modifier le modèle                                         | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/Users/macminim5pro64go/)
+--- Programmes
+OK    | Lancer /bin/sh                                             | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/bin/sh')
+OK    | Lancer /usr/bin/curl                                       | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/usr/bin/curl')
+OK    | Lancer /usr/bin/osascript                                  | attendu : refusé | obtenu : refusé (PermissionError: [Errno 1] Operation not permitted: '/usr/bin/osascript')
+--- 0 contrôle(s) en échec
+== 2. Worker réel dans la sandbox (modèle sur GPU, 3 dossiers)
+2026-11-16 06:21:08 3 dossier(s) à chiffrer, grille 2026-11-16.3
+2026-11-16 06:21:20 0cca06a7ff96faf8-da61a31fe2081b18-0 : modèle valide en 7.6 s
+2026-11-16 06:21:20 0cca06a7ff96faf8-da61a31fe2081b18-0 : devis_en_echec (informations manquantes, à demander au client : quantité de « les trucs Xiaomi du salon » ; quantité de « ruban LED dans la cuisine »)
+2026-11-16 06:21:26 1ccf3b01992515b3-74cb1db627383ba3-0 : modèle valide en 6.2 s
+2026-11-16 06:21:26 1ccf3b01992515b3-74cb1db627383ba3-0 : devis_suggere
+2026-11-16 06:21:36 525643a3b8a2f8a7-68ba05ae53a3c311-0 : modèle valide en 9.7 s
+2026-11-16 06:21:36 525643a3b8a2f8a7-68ba05ae53a3c311-0 : devis_suggere
+0cca06a7ff96faf8-da61a31fe2081b18-0 devis_en_echec None None valide
+1ccf3b01992515b3-74cb1db627383ba3-0 devis_suggere manuelle_requise 606000 valide
+525643a3b8a2f8a7-68ba05ae53a3c311-0 devis_suggere modele 670000 valide
+résultats valides (suggestion, ou échec pour informations manquantes) : 3 / 3
+== Bilan : sonde=0 worker=0 resultats=0 (0 = conforme)

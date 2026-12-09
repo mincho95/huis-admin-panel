@@ -1,0 +1,52 @@
+;; Profil sandbox-exec de l'agent d'analyse (passerelle Python + llama-server).
+;; Tout est interdit par défaut. Autorisé : lire le code, le modèle et les bibliothèques système,
+;; utiliser le GPU (Metal), écouter et se connecter UNIQUEMENT sur des sockets Unix du dossier RUN.
+;; Aucune connexion réseau IP (ni Internet, ni réseau local), aucune écriture hors de RUN.
+;; Paramètres (-D) : APP = dossier du code, MODELE = fichier GGUF, RUN = dossier des sockets.
+(version 1)
+(deny default)
+(import "bsd.sb")
+
+(allow process-fork)
+(allow process-exec
+  (subpath "/opt/homebrew/Cellar/llama.cpp")
+  (subpath "/opt/homebrew/Cellar/python@3.15")
+  (literal "/opt/homebrew/bin/llama-server")
+  (literal "/opt/homebrew/bin/python3"))
+(allow signal (target same-sandbox))
+
+(allow file-read-metadata)
+(allow file-read*
+  (subpath "/System")
+  (subpath "/usr/lib")
+  (subpath "/usr/share")
+  (subpath "/private/var/db/dyld")
+  (subpath "/opt/homebrew/Cellar")
+  (subpath "/opt/homebrew/opt")
+  (subpath "/opt/homebrew/lib")
+  (subpath "/opt/homebrew/bin")
+  (subpath "/opt/homebrew/Frameworks")
+  (literal "/dev/null") (literal "/dev/urandom") (literal "/dev/random")
+  (subpath (param "APP"))
+  (literal (param "MODELE"))
+  (subpath (param "RUN")))
+(allow file-write* (subpath (param "RUN")) (literal "/dev/null"))
+(allow file-read* file-write* (regex #"^/private/var/folders/") (regex #"^/private/tmp/"))  ;; caches Metal et fichiers temporaires
+
+;; GPU (Metal)
+(allow iokit-open)
+(allow mach-lookup
+  (global-name "com.apple.MTLCompilerService")
+  (global-name "com.apple.gpumemd.source")
+  (global-name "com.apple.CARenderServer")
+  (global-name "com.apple.PowerManagement.control")
+  (global-name "com.apple.system.opendirectoryd.libinfo")
+  (global-name "com.apple.logd")
+  (global-name "com.apple.diagnosticd"))
+(allow sysctl-read)
+(allow user-preference-read)
+
+;; Réseau : sockets Unix du dossier RUN uniquement.
+(allow network-bind (local unix-socket (subpath (param "RUN"))))
+(allow network-inbound (local unix-socket (subpath (param "RUN"))))
+(allow network-outbound (remote unix-socket (subpath (param "RUN"))))

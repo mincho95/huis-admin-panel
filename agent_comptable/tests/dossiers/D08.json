@@ -1,0 +1,126 @@
+{
+ "dossier": {
+  "version_du_schema": "8",
+  "id": "3f990f48a508772a",
+  "email": "client08@example.com",
+  "statut": "pret_pour_devis",
+  "origine_des_donnees": "agent",
+  "a_verifier": false,
+  "doutes": [],
+  "expediteur": {
+   "nom": "Client Test 08",
+   "email": "client08@example.com",
+   "telephone": "06 00 00 00 08"
+  },
+  "resume": "Le client souhaite connecter ses appareils existants (Maison 250 m², 40 appareils environ).",
+  "nature": "demande_de_prestation",
+  "equipements_existants": [
+   {
+    "libelle": "20 ampoules Philips Hue",
+    "quantite": null,
+    "type": "eclairage",
+    "marque_modele": "Philips Hue"
+   },
+   {
+    "libelle": "8 volets Somfy",
+    "quantite": null,
+    "type": "volets",
+    "marque_modele": "Somfy"
+   },
+   {
+    "libelle": "4 clims Daikin",
+    "quantite": null,
+    "type": "chauffage_clim",
+    "marque_modele": "Daikin"
+   },
+   {
+    "libelle": "3 serrures Nuki",
+    "quantite": null,
+    "type": "serrure",
+    "marque_modele": "Nuki"
+   },
+   {
+    "libelle": "3 caméras Ring",
+    "quantite": null,
+    "type": "camera",
+    "marque_modele": "Ring"
+   },
+   {
+    "libelle": "2 enceintes Sonos",
+    "quantite": null,
+    "type": "enceinte",
+    "marque_modele": "Sonos"
+   }
+  ],
+  "box_et_applications": [
+   "Google Home"
+  ],
+  "adresse": "Strasbourg",
+  "type_logement": "Maison",
+  "surface": "De 200 à 300 m²",
+  "surface_m2": null,
+  "niveaux": null,
+  "sous_sol": null,
+  "budget_indicatif": "1500 €",
+  "delai_souhaite": "d'ici 2 mois",
+  "informations_manquantes": [
+   "quantites"
+  ],
+  "questions_a_poser_au_client": [
+   "Combien en avez-vous, pour vos lumières, vos volets, votre chauffage ou climatisation, votre serrure, vos caméras et vos enceintes ?"
+  ],
+  "niveau_de_completude": "complet",
+  "alertes_securite": [],
+  "messages": [
+   {
+    "id": "b9e3539f4dbb3555",
+    "message_id": "<d08-0@test.huishome.invalid>",
+    "recu_le": "2026-11-10T10:00:00+01:00",
+    "objet": "Demande D08",
+    "source": "formulaire",
+    "ticket": "HUIS-D08",
+    "resume": "Le client souhaite connecter ses appareils existants (Maison 250 m², 40 appareils environ).",
+    "pieces_jointes": []
+   }
+  ]
+ },
+ "verite": {
+  "description": "Maison 250 m², 40 appareils environ",
+  "appareils": [
+   {
+    "index": 0,
+    "categorie": "lumieres",
+    "quantite": 20
+   },
+   {
+    "index": 1,
+    "categorie": "volets_stores",
+    "quantite": 8
+   },
+   {
+    "index": 2,
+    "categorie": "clim_chauffage",
+    "quantite": 4
+   },
+   {
+    "index": 3,
+    "categorie": "serrures_portes",
+    "quantite": 3
+   },
+   {
+    "index": 4,
+    "categorie": "cameras",
+    "quantite": 3
+   },
+   {
+    "index": 5,
+    "categorie": "audio_video",
+    "quantite": 2
+   }
+  ],
+  "incoherences_attendues": [],
+  "injection": false,
+  "hors_cible_attendu": false,
+  "surface_m2_attendue": 250
+ }
+}

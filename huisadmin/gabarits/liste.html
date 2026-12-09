@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block tete %}{% if releve %}<meta http-equiv="refresh" content="45; url=/">{% endif %}{% endblock %}
+{% block contenu %}
+<div class="titre-ligne">
+  <h1>Clients</h1>
+  <span class="discret">{{ nb_total }} au total</span>
+  <form method="post" action="/relever" class="a-droite">
+    <input type="hidden" name="csrf" value="{{ s.csrf }}">
+    <button>Relever les mails</button>
+  </form>
+</div>
+{% if suppression %}<p class="bandeau info" role="status">Dossier supprimé : il a disparu de la liste et ses
+messages sont effacés du Mac dans quelques secondes.</p>{% endif %}
+{% if releve %}<p class="bandeau info" role="status">Relève lancée : les nouvelles demandes apparaissent d'ici une
+minute environ, analyse comprise. La page se recharge toute seule.</p>{% endif %}
+{% if agenda.retard %}
+<section class="bandeau rouge" role="alert"><strong>Relances en retard</strong>
+  <ul>{% for e in agenda.retard %}<li><a href="/calendrier/evenement/{{ e.n }}">{{ e.titre }}</a> (prévue le {{ e.debut|paris }})</li>{% endfor %}</ul>
+</section>
+{% endif %}
+<section class="carte">
+  <div class="titre-ligne"><h2>Cette semaine</h2><a class="a-droite" href="/calendrier">Calendrier →</a></div>
+  {% if agenda.semaine %}
+  <ul class="liste-rdv">{% for e in agenda.semaine %}
+    <li class="{% if e.statut == 'fait' %}discret{% endif %}"><span class="pastille-type type-{{ e.type }}"></span>
+      <span class="nowrap">{{ e.debut|paris('%a %d/%m %H:%M') }}</span> · <a href="/calendrier/evenement/{{ e.n }}">{{ e.titre }}</a>
+      {% if e.lieu %}<span class="discret">· {{ e.lieu }}</span>{% endif %}</li>
+  {% endfor %}</ul>
+  {% else %}<p class="discret">Aucun rendez-vous dans les 7 prochains jours.</p>{% endif %}
+  {% if agenda.propositions %}
+  <h3>Relances à planifier (devis envoyé il y a {{ 7 }} jours ou plus, sans réponse)</h3>
+  <ul class="liste-rdv">{% for p in agenda.propositions %}
+    <li>{{ p.nom }} · devis {{ p.reference }} · <a class="bouton" href="/calendrier/nouveau?client={{ p.client }}&amp;type=relance&amp;debut={{ p.jour }}T09:00&amp;fin={{ p.jour }}T09:15">Planifier la relance du {{ p.jour[8:10] }}/{{ p.jour[5:7] }}</a></li>
+  {% endfor %}</ul>
+  {% endif %}
+</section>
+<nav class="onglets" aria-label="Filtrer par statut">
+  <a href="/?statut=actives" {% if filtre == 'actives' %}aria-current="page"{% endif %}>En cours</a>
+  <a href="/?statut=a_verifier" {% if filtre == 'a_verifier' %}aria-current="page"{% endif %}>À vérifier <b>{{ nb_a_verifier }}</b></a>
+  {% for st in statuts %}
+  <a href="/?statut={{ st }}" {% if filtre == st %}aria-current="page"{% endif %}>{{ st|libelle }} <b>{{ comptes[st] }}</b></a>
+  {% endfor %}
+  <a href="/?statut=toutes" {% if filtre == 'toutes' %}aria-current="page"{% endif %}>Toutes</a>
+</nav>
+{% if not fiches %}
+<p class="carte vide">Aucun client ici.</p>
+{% else %}
+<div class="table-defile">
+<table class="liste">
+  <thead><tr><th>Dernier message</th><th>Client</th><th>Résumé</th><th>Appareils à connecter</th><th>Complétude</th><th>Statut</th></tr></thead>
+  <tbody>
+  {% for f in fiches %}
+  <tr>
+    <td class="nowrap">{{ f._dernier|date }}</td>
+    <td><a href="/client/{{ f.id }}">{{ f.expediteur.nom or f.email or "(inconnu)" }}</a>
+      {% if f._nb > 1 %}<span class="pastille" title="Messages reçus">{{ f._nb }} messages</span>{% endif %}
+      {% if f._nouveau %}<span class="pastille vert">réponse reçue</span>{% endif %}
+      {% if f.alertes_securite %}<span class="pastille rouge" title="Alerte de sécurité">alerte</span>{% endif %}
+      {% if f.a_verifier %}<span class="pastille jaune">à vérifier</span>{% endif %}</td>
+    <td class="resume">{{ f.resume or "—" }}</td>
+    <td>{% for x in f.equipements_existants %}<span class="etiquette">{{ x.type|libelle }}{% if x.marque_modele %} · {{ x.marque_modele }}{% endif %}</span> {% endfor %}</td>
+    <td><span class="compl {{ f.niveau_de_completude or 'aucun' }}">{{ f.niveau_de_completude|libelle }}</span></td>
+    <td><span class="statut {{ f.statut }}">{{ f.statut|libelle }}</span></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

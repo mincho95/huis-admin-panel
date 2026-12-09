@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Active pf et (re)charge les règles HuisAdmin au démarrage puis toutes les heures
+     (au cas où le chargement des règles Apple au démarrage aurait vidé l'ancre). -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>fr.huisadmin.pf</string>
+  <key>ProgramArguments</key><array>
+    <string>/bin/sh</string><string>-c</string>
+    <string>sleep 15; /sbin/pfctl -e 2>/dev/null; /sbin/pfctl -q -a com.apple/250.HuisAdmin -f /Library/HuisAdmin/app/pf-huisadmin.conf</string>
+  </array>
+  <key>RunAtLoad</key><true/>
+  <key>StartInterval</key><integer>3600</integer>
+</dict></plist>

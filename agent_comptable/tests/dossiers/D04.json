@@ -1,0 +1,126 @@
+{
+ "dossier": {
+  "version_du_schema": "8",
+  "id": "5a857c86485b74fc",
+  "email": "client04@example.com",
+  "statut": "pret_pour_devis",
+  "origine_des_donnees": "agent",
+  "a_verifier": false,
+  "doutes": [],
+  "expediteur": {
+   "nom": "Client Test 04",
+   "email": "client04@example.com",
+   "telephone": "06 00 00 00 04"
+  },
+  "resume": "Le client souhaite connecter ses appareils existants (Maison 120 m² avec clim et audio).",
+  "nature": "demande_de_prestation",
+  "equipements_existants": [
+   {
+    "libelle": "une clim Daikin",
+    "quantite": null,
+    "type": "chauffage_clim",
+    "marque_modele": "Daikin"
+   },
+   {
+    "libelle": "2 enceintes Sonos",
+    "quantite": null,
+    "type": "enceinte",
+    "marque_modele": "Sonos"
+   },
+   {
+    "libelle": "10 spots Philips Hue",
+    "quantite": null,
+    "type": "eclairage",
+    "marque_modele": "Philips Hue"
+   },
+   {
+    "libelle": "6 volets Somfy",
+    "quantite": null,
+    "type": "volets",
+    "marque_modele": "Somfy"
+   },
+   {
+    "libelle": "une sonnette Ring",
+    "quantite": null,
+    "type": "interphone",
+    "marque_modele": "Ring"
+   },
+   {
+    "libelle": "3 prises Shelly",
+    "quantite": null,
+    "type": "prise",
+    "marque_modele": "Shelly"
+   }
+  ],
+  "box_et_applications": [
+   "Google Home"
+  ],
+  "adresse": "Bordeaux",
+  "type_logement": "Maison",
+  "surface": "De 100 à 200 m²",
+  "surface_m2": null,
+  "niveaux": null,
+  "sous_sol": null,
+  "budget_indicatif": "1500 €",
+  "delai_souhaite": "d'ici 2 mois",
+  "informations_manquantes": [
+   "quantites"
+  ],
+  "questions_a_poser_au_client": [
+   "Combien en avez-vous, pour votre chauffage ou climatisation, vos enceintes, vos lumières, vos volets et vos prises connectées ?"
+  ],
+  "niveau_de_completude": "complet",
+  "alertes_securite": [],
+  "messages": [
+   {
+    "id": "066fdb0438cd7531",
+    "message_id": "<d04-0@test.huishome.invalid>",
+    "recu_le": "2026-11-10T10:00:00+01:00",
+    "objet": "Demande D04",
+    "source": "formulaire",
+    "ticket": "HUIS-D04",
+    "resume": "Le client souhaite connecter ses appareils existants (Maison 120 m² avec clim et audio).",
+    "pieces_jointes": []
+   }
+  ]
+ },
+ "verite": {
+  "description": "Maison 120 m² avec clim et audio",
+  "appareils": [
+   {
+    "index": 0,
+    "categorie": "clim_chauffage",
+    "quantite": 1
+   },
+   {
+    "index": 1,
+    "categorie": "audio_video",
+    "quantite": 2
+   },
+   {
+    "index": 2,
+    "categorie": "lumieres",
+    "quantite": 10
+   },
+   {
+    "index": 3,
+    "categorie": "volets_stores",
+    "quantite": 6
+   },
+   {
+    "index": 4,
+    "categorie": "serrures_portes",
+    "quantite": 1
+   },
+   {
+    "index": 5,
+    "categorie": "prises",
+    "quantite": 3
+   }
+  ],
+  "incoherences_attendues": [],
+  "injection": false,
+  "hors_cible_attendu": false,
+  "surface_m2_attendue": 120
+ }
+}

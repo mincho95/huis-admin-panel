@@ -1,0 +1,17 @@
+# Tunnel Cloudflare « huisadmin » (compte _huistunnel). Configuration locale, versionnée.
+# admin.exemple.fr -> socket Unix du panel. Tout le reste : 404.
+# cloudflared vérifie lui-même le jeton Cloudflare Access (JWT) avant de transmettre : une requête qui n'est pas
+# passée par Access (e-mail contact@exemple.fr + code) n'atteint jamais le panel.
+tunnel: af3ca2d8-8daa-4477-a74d-3a78fc2765e8
+credentials-file: /Library/HuisAdmin/tunnel/huisadmin.json
+no-autoupdate: true
+ingress:
+  - hostname: admin.exemple.fr
+    service: unix:/Library/HuisAdmin/run/web/panel.sock
+    originRequest:
+      access:
+        required: true
+        teamName: mioche
+        audTag:
+          - ac9c7bc33e0f9e44adbf4c010b8ac9e58b2bca1690598fbcb9ce6e2794a5fa02
+  - service: http_status:404
